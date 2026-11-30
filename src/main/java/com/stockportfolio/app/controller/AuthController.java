@@ -2,6 +2,7 @@ package com.stockportfolio.app.controller;
 
 import com.stockportfolio.app.dto.LoginRequest;
 import com.stockportfolio.app.dto.RegisterRequest;
+import com.stockportfolio.app.security.JwtUtil;
 import com.stockportfolio.app.service.AuthService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final JwtUtil jwtUtil;
 
     @GetMapping("/register")
     public String registerPage(Model model) {
@@ -63,7 +65,11 @@ public class AuthController {
     }
 
     @GetMapping("/logout")
-    public String logout(HttpServletResponse response) {
+    public String logout(@CookieValue(name = "jwt", required = false) String token,
+                         HttpServletResponse response) {
+        if (token != null) {
+            jwtUtil.invalidate(token);
+        }
         response.addHeader("Set-Cookie",
                 "jwt=; Path=/; HttpOnly; Max-Age=0; SameSite=Lax");
         return "redirect:/auth/login";

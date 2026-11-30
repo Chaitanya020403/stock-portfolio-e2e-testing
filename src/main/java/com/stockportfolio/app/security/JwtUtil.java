@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import java.security.Key;
 import java.util.Date;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 public class JwtUtil {
@@ -15,6 +17,13 @@ public class JwtUtil {
 
     @Value("${jwt.expiration}")
     private Long expiration;
+
+    // tokens of users who logged out; they must not work again
+    private final Set<String> loggedOutTokens = ConcurrentHashMap.newKeySet();
+
+    public void invalidate(String token) {
+        loggedOutTokens.add(token);
+    }
 
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes());
@@ -39,6 +48,9 @@ public class JwtUtil {
     }
 
     public boolean validateToken(String token) {
+        if (loggedOutTokens.contains(token)) {
+            return false;
+        }
         try {
             Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(token);
             return true;
