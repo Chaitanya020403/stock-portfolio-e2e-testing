@@ -5,6 +5,7 @@ import com.stockportfolio.app.entity.*;
 import com.stockportfolio.app.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -52,6 +53,11 @@ public class HoldingService {
         portfolioService.getPortfolioById(portfolioId);
         Holding holding = holdingRepository.findById(holdingId)
                 .orElseThrow(() -> new RuntimeException("Holding not found"));
+
+        // the holding must belong to this portfolio (which the user owns)
+        if (!holding.getPortfolio().getId().equals(portfolioId)) {
+            throw new AccessDeniedException("Access denied");
+        }
 
         Transaction tx = new Transaction();
         tx.setStockSymbol(holding.getStockSymbol());
