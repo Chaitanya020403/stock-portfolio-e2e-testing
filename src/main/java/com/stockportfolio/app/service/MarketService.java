@@ -29,16 +29,19 @@ public class MarketService {
         try {
             Map<String, Object> response = restTemplate.getForObject(url, Map.class);
             Map<String, Object> result = new HashMap<>();
-            if (response != null && response.get("c") != null) {
-                result.put("symbol", symbol.toUpperCase());
-                result.put("currentPrice", response.get("c"));
-                result.put("highPrice", response.get("h"));
-                result.put("lowPrice", response.get("l"));
-                result.put("openPrice", response.get("o"));
-                result.put("previousClose", response.get("pc"));
-                result.put("change", response.get("d"));
-                result.put("percentChange", response.get("dp"));
+            // Finnhub returns a price of 0 for symbols that do not exist
+            if (response == null || response.get("c") == null
+                    || ((Number) response.get("c")).doubleValue() == 0) {
+                return Map.of("error", "Unknown stock symbol: " + symbol.toUpperCase());
             }
+            result.put("symbol", symbol.toUpperCase());
+            result.put("currentPrice", response.get("c"));
+            result.put("highPrice", response.get("h"));
+            result.put("lowPrice", response.get("l"));
+            result.put("openPrice", response.get("o"));
+            result.put("previousClose", response.get("pc"));
+            result.put("change", response.get("d"));
+            result.put("percentChange", response.get("dp"));
             return result;
         } catch (Exception e) {
             log.error("Error fetching stock data for {}: {}", symbol, e.getMessage());

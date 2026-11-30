@@ -30,6 +30,12 @@ public class HoldingService {
     public Holding addHolding(Long portfolioId, HoldingRequest request) {
         Portfolio portfolio = portfolioService.getPortfolioById(portfolioId);
 
+        // only allow real stocks that the price service knows
+        Map<String, Object> quote = marketService.getStockQuote(request.getStockSymbol());
+        if (!quote.containsKey("currentPrice")) {
+            throw new IllegalArgumentException(quote.get("error").toString());
+        }
+
         Holding holding = new Holding();
         holding.setStockSymbol(request.getStockSymbol().toUpperCase());
         holding.setStockName(request.getStockName());

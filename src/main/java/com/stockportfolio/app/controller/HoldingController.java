@@ -64,8 +64,13 @@ public class HoldingController {
 
     @PostMapping("/add")
     public String addHolding(@PathVariable Long portfolioId,
-                             @Valid @ModelAttribute HoldingRequest request) {
-        holdingService.addHolding(portfolioId, request);
+                             @Valid @ModelAttribute HoldingRequest request,
+                             RedirectAttributes redirect) {
+        try {
+            holdingService.addHolding(portfolioId, request);
+        } catch (IllegalArgumentException e) {
+            redirect.addAttribute("error", e.getMessage());
+        }
         return "redirect:/portfolio/" + portfolioId + "/holdings";
     }
 
