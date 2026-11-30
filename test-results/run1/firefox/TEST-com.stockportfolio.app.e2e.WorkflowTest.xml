@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.stockportfolio.app.e2e.WorkflowTest" time="34.942" tests="8" errors="1" skipped="0" failures="3">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/home/chaitanya/stock-portfolio-manager/target/test-classes:/home/chaitanya/stock-portfolio-manager/target/classes:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.2.0/spring-boot-starter-web-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter/3.2.0/spring-boot-starter-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot/3.2.0/spring-boot-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.2.0/spring-boot-autoconfigure-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.2.0/spring-boot-starter-logging-3.2.0.jar:/home/chaitanya/.m2/repository/ch/qos/logback/logback-classic/1.4.11/logback-classic-1.4.11.jar:/home/chaitanya/.m2/repository/ch/qos/logback/logback-core/1.4.11/logback-core-1.4.11.jar:/home/chaitanya/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.21.1/log4j-to-slf4j-2.21.1.jar:/home/chaitanya/.m2/repository/org/apache/logging/log4j/log4j-api/2.21.1/log4j-api-2.21.1.jar:/home/chaitanya/.m2/repository/org/slf4j/jul-to-slf4j/2.0.9/jul-to-slf4j-2.0.9.jar:/home/chaitanya/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/chaitanya/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.2.0/spring-boot-starter-json-3.2.0.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.15.3/jackson-datatype-jdk8-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.15.3/jackson-module-parameter-names-2.15.3.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.2.0/spring-boot-starter-tomcat-3.2.0.jar:/home/chaitanya/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar:/home/chaitanya/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.16/tomcat-embed-websocket-10.1.16.jar:/home/chaitanya/.m2/repository/org/springframework/spring-web/6.1.1/spring-web-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-beans/6.1.1/spring-beans-6.1.1.jar:/home/chaitanya/.m2/repository/io/micrometer/micrometer-observation/1.12.0/micrometer-observation-1.12.0.jar:/home/chaitanya/.m2/repository/io/micrometer/micrometer-commons/1.12.0/micrometer-commons-1.12.0.jar:/home/chaitanya/.m2/repository/org/springframework/spring-webmvc/6.1.1/spring-webmvc-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-context/6.1.1/spring-context-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-expression/6.1.1/spring-expression-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-thymeleaf/3.2.0/spring-boot-starter-thymeleaf-3.2.0.jar:/home/chaitanya/.m2/repository/org/thymeleaf/thymeleaf-spring6/3.1.2.RELEASE/thymeleaf-spring6-3.1.2.RELEASE.jar:/home/chaitanya/.m2/repository/org/thymeleaf/thymeleaf/3.1.2.RELEASE/thymeleaf-3.1.2.RELEASE.jar:/home/chaitanya/.m2/repository/org/attoparser/attoparser/2.0.7.RELEASE/attoparser-2.0.7.RELEASE.jar:/home/chaitanya/.m2/repository/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-security/3.2.0/spring-boot-starter-security-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/spring-aop/6.1.1/spring-aop-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-config/6.2.0/spring-security-config-6.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-core/6.2.0/spring-security-core-6.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-crypto/6.2.0/spring-security-crypto-6.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-web/6.2.0/spring-security-web-6.2.0.jar:/home/chaitanya/.m2/repository/org/thymeleaf/extras/thymeleaf-extras-springsecurity6/3.1.2.RELEASE/thymeleaf-extras-springsecurity6-3.1.2.RELEASE.jar:/home/chaitanya/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/3.2.0/spring-boot-starter-data-jpa-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.2.0/spring-boot-starter-aop-3.2.0.jar:/home/chaitanya/.m2/repository/org/aspectj/aspectjweaver/1.9.20.1/aspectjweaver-1.9.20.1.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.2.0/spring-boot-starter-jdbc-3.2.0.jar:/home/chaitanya/.m2/repository/com/zaxxer/HikariCP/5.0.1/HikariCP-5.0.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-jdbc/6.1.1/spring-jdbc-6.1.1.jar:/home/chaitanya/.m2/repository/org/hibernate/orm/hibernate-core/6.3.1.Final/hibernate-core-6.3.1.Final.jar:/home/chaitanya/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/home/chaitanya/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/home/chaitanya/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/home/chaitanya/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/home/chaitanya/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/home/chaitanya/.m2/repository/com/fasterxml/classmate/1.6.0/classmate-1.6.0.jar:/home/chaitanya/.m2/repository/net/bytebuddy/byte-buddy/1.14.10/byte-buddy-1.14.10.jar:/home/chaitanya/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.4/jaxb-runtime-4.0.4.jar:/home/chaitanya/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.4/jaxb-core-4.0.4.jar:/home/chaitanya/.m2/repository/org/eclipse/angus/angus-activation/2.0.1/angus-activation-2.0.1.jar:/home/chaitanya/.m2/repository/org/glassfish/jaxb/txw2/4.0.4/txw2-4.0.4.jar:/home/chaitanya/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/home/chaitanya/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/home/chaitanya/.m2/repository/org/antlr/antlr4-runtime/4.10.1/antlr4-runtime-4.10.1.jar:/home/chaitanya/.m2/repository/org/springframework/data/spring-data-jpa/3.2.0/spring-data-jpa-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/data/spring-data-commons/3.2.0/spring-data-commons-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/spring-orm/6.1.1/spring-orm-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-tx/6.1.1/spring-tx-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-aspects/6.1.1/spring-aspects-6.1.1.jar:/home/chaitanya/.m2/repository/com/mysql/mysql-connector-j/8.1.0/mysql-connector-j-8.1.0.jar:/home/chaitanya/.m2/repository/io/jsonwebtoken/jjwt-api/0.11.5/jjwt-api-0.11.5.jar:/home/chaitanya/.m2/repository/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.jar:/home/chaitanya/.m2/repository/io/jsonwebtoken/jjwt-jackson/0.11.5/jjwt-jackson-0.11.5.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.3/jackson-annotations-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.2.0/spring-boot-starter-validation-3.2.0.jar:/home/chaitanya/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.16/tomcat-embed-el-10.1.16.jar:/home/chaitanya/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.1.Final/hibernate-validator-8.0.1.Final.jar:/home/chaitanya/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/home/chaitanya/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.2.0/spring-boot-starter-test-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-test/3.2.0/spring-boot-test-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.2.0/spring-boot-test-autoconfigure-3.2.0.jar:/home/chaitanya/.m2/repository/com/jayway/jsonpath/json-path/2.8.0/json-path-2.8.0.jar:/home/chaitanya/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.1/jakarta.xml.bind-api-4.0.1.jar:/home/chaitanya/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.2/jakarta.activation-api-2.1.2.jar:/home/chaitanya/.m2/repository/net/minidev/json-smart/2.5.0/json-smart-2.5.0.jar:/home/chaitanya/.m2/repository/net/minidev/accessors-smart/2.5.0/accessors-smart-2.5.0.jar:/home/chaitanya/.m2/repository/org/ow2/asm/asm/9.3/asm-9.3.jar:/home/chaitanya/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/home/chaitanya/.m2/repository/org/awaitility/awaitility/4.2.0/awaitility-4.2.0.jar:/home/chaitanya/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/home/chaitanya/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:/home/chaitanya/.m2/repository/org/mockito/mockito-core/5.7.0/mockito-core-5.7.0.jar:/home/chaitanya/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.10/byte-buddy-agent-1.14.10.jar:/home/chaitanya/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/chaitanya/.m2/repository/org/mockito/mockito-junit-jupiter/5.7.0/mockito-junit-jupiter-5.7.0.jar:/home/chaitanya/.m2/repository/org/skyscreamer/jsonassert/1.5.1/jsonassert-1.5.1.jar:/home/chaitanya/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-core/6.1.1/spring-core-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-jcl/6.1.1/spring-jcl-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-test/6.1.1/spring-test-6.1.1.jar:/home/chaitanya/.m2/repository/org/xmlunit/xmlunit-core/2.9.1/xmlunit-core-2.9.1.jar:/home/chaitanya/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/home/chaitanya/.m2/repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/home/chaitanya/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/home/chaitanya/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/chaitanya/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/home/chaitanya/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:"/>
+    <property name="java.vm.vendor" value="Ubuntu"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="catalina.useNaming" value="false"/>
+    <property name="java.vendor.url" value="https://ubuntu.com/"/>
+    <property name="user.timezone" value="Asia/Kolkata"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/home/chaitanya/stock-portfolio-manager/target/surefire/surefirebooter-20261130194549294_3.jar /home/chaitanya/stock-portfolio-manager/target/surefire 2026-11-30T19-45-49_203-jvmRun1 surefire-20261130194549294_1tmp surefire_0-20261130194549294_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/home/chaitanya/stock-portfolio-manager/target/test-classes:/home/chaitanya/stock-portfolio-manager/target/classes:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.2.0/spring-boot-starter-web-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter/3.2.0/spring-boot-starter-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot/3.2.0/spring-boot-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.2.0/spring-boot-autoconfigure-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.2.0/spring-boot-starter-logging-3.2.0.jar:/home/chaitanya/.m2/repository/ch/qos/logback/logback-classic/1.4.11/logback-classic-1.4.11.jar:/home/chaitanya/.m2/repository/ch/qos/logback/logback-core/1.4.11/logback-core-1.4.11.jar:/home/chaitanya/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.21.1/log4j-to-slf4j-2.21.1.jar:/home/chaitanya/.m2/repository/org/apache/logging/log4j/log4j-api/2.21.1/log4j-api-2.21.1.jar:/home/chaitanya/.m2/repository/org/slf4j/jul-to-slf4j/2.0.9/jul-to-slf4j-2.0.9.jar:/home/chaitanya/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/chaitanya/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.2.0/spring-boot-starter-json-3.2.0.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.15.3/jackson-datatype-jdk8-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.15.3/jackson-module-parameter-names-2.15.3.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.2.0/spring-boot-starter-tomcat-3.2.0.jar:/home/chaitanya/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar:/home/chaitanya/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.16/tomcat-embed-websocket-10.1.16.jar:/home/chaitanya/.m2/repository/org/springframework/spring-web/6.1.1/spring-web-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-beans/6.1.1/spring-beans-6.1.1.jar:/home/chaitanya/.m2/repository/io/micrometer/micrometer-observation/1.12.0/micrometer-observation-1.12.0.jar:/home/chaitanya/.m2/repository/io/micrometer/micrometer-commons/1.12.0/micrometer-commons-1.12.0.jar:/home/chaitanya/.m2/repository/org/springframework/spring-webmvc/6.1.1/spring-webmvc-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-context/6.1.1/spring-context-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-expression/6.1.1/spring-expression-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-thymeleaf/3.2.0/spring-boot-starter-thymeleaf-3.2.0.jar:/home/chaitanya/.m2/repository/org/thymeleaf/thymeleaf-spring6/3.1.2.RELEASE/thymeleaf-spring6-3.1.2.RELEASE.jar:/home/chaitanya/.m2/repository/org/thymeleaf/thymeleaf/3.1.2.RELEASE/thymeleaf-3.1.2.RELEASE.jar:/home/chaitanya/.m2/repository/org/attoparser/attoparser/2.0.7.RELEASE/attoparser-2.0.7.RELEASE.jar:/home/chaitanya/.m2/repository/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-security/3.2.0/spring-boot-starter-security-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/spring-aop/6.1.1/spring-aop-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-config/6.2.0/spring-security-config-6.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-core/6.2.0/spring-security-core-6.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-crypto/6.2.0/spring-security-crypto-6.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/security/spring-security-web/6.2.0/spring-security-web-6.2.0.jar:/home/chaitanya/.m2/repository/org/thymeleaf/extras/thymeleaf-extras-springsecurity6/3.1.2.RELEASE/thymeleaf-extras-springsecurity6-3.1.2.RELEASE.jar:/home/chaitanya/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/3.2.0/spring-boot-starter-data-jpa-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.2.0/spring-boot-starter-aop-3.2.0.jar:/home/chaitanya/.m2/repository/org/aspectj/aspectjweaver/1.9.20.1/aspectjweaver-1.9.20.1.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.2.0/spring-boot-starter-jdbc-3.2.0.jar:/home/chaitanya/.m2/repository/com/zaxxer/HikariCP/5.0.1/HikariCP-5.0.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-jdbc/6.1.1/spring-jdbc-6.1.1.jar:/home/chaitanya/.m2/repository/org/hibernate/orm/hibernate-core/6.3.1.Final/hibernate-core-6.3.1.Final.jar:/home/chaitanya/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/home/chaitanya/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/home/chaitanya/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/home/chaitanya/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/home/chaitanya/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/home/chaitanya/.m2/repository/com/fasterxml/classmate/1.6.0/classmate-1.6.0.jar:/home/chaitanya/.m2/repository/net/bytebuddy/byte-buddy/1.14.10/byte-buddy-1.14.10.jar:/home/chaitanya/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.4/jaxb-runtime-4.0.4.jar:/home/chaitanya/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.4/jaxb-core-4.0.4.jar:/home/chaitanya/.m2/repository/org/eclipse/angus/angus-activation/2.0.1/angus-activation-2.0.1.jar:/home/chaitanya/.m2/repository/org/glassfish/jaxb/txw2/4.0.4/txw2-4.0.4.jar:/home/chaitanya/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/home/chaitanya/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/home/chaitanya/.m2/repository/org/antlr/antlr4-runtime/4.10.1/antlr4-runtime-4.10.1.jar:/home/chaitanya/.m2/repository/org/springframework/data/spring-data-jpa/3.2.0/spring-data-jpa-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/data/spring-data-commons/3.2.0/spring-data-commons-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/spring-orm/6.1.1/spring-orm-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-tx/6.1.1/spring-tx-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-aspects/6.1.1/spring-aspects-6.1.1.jar:/home/chaitanya/.m2/repository/com/mysql/mysql-connector-j/8.1.0/mysql-connector-j-8.1.0.jar:/home/chaitanya/.m2/repository/io/jsonwebtoken/jjwt-api/0.11.5/jjwt-api-0.11.5.jar:/home/chaitanya/.m2/repository/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.jar:/home/chaitanya/.m2/repository/io/jsonwebtoken/jjwt-jackson/0.11.5/jjwt-jackson-0.11.5.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.3/jackson-annotations-2.15.3.jar:/home/chaitanya/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.3/jackson-core-2.15.3.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.2.0/spring-boot-starter-validation-3.2.0.jar:/home/chaitanya/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.16/tomcat-embed-el-10.1.16.jar:/home/chaitanya/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.1.Final/hibernate-validator-8.0.1.Final.jar:/home/chaitanya/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/home/chaitanya/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.2.0/spring-boot-starter-test-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-test/3.2.0/spring-boot-test-3.2.0.jar:/home/chaitanya/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.2.0/spring-boot-test-autoconfigure-3.2.0.jar:/home/chaitanya/.m2/repository/com/jayway/jsonpath/json-path/2.8.0/json-path-2.8.0.jar:/home/chaitanya/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.1/jakarta.xml.bind-api-4.0.1.jar:/home/chaitanya/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.2/jakarta.activation-api-2.1.2.jar:/home/chaitanya/.m2/repository/net/minidev/json-smart/2.5.0/json-smart-2.5.0.jar:/home/chaitanya/.m2/repository/net/minidev/accessors-smart/2.5.0/accessors-smart-2.5.0.jar:/home/chaitanya/.m2/repository/org/ow2/asm/asm/9.3/asm-9.3.jar:/home/chaitanya/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/home/chaitanya/.m2/repository/org/awaitility/awaitility/4.2.0/awaitility-4.2.0.jar:/home/chaitanya/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.1/junit-jupiter-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar:/home/chaitanya/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.1/junit-jupiter-params-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.1/junit-jupiter-engine-5.10.1.jar:/home/chaitanya/.m2/repository/org/junit/platform/junit-platform-engine/1.10.1/junit-platform-engine-1.10.1.jar:/home/chaitanya/.m2/repository/org/mockito/mockito-core/5.7.0/mockito-core-5.7.0.jar:/home/chaitanya/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.10/byte-buddy-agent-1.14.10.jar:/home/chaitanya/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/chaitanya/.m2/repository/org/mockito/mockito-junit-jupiter/5.7.0/mockito-junit-jupiter-5.7.0.jar:/home/chaitanya/.m2/repository/org/skyscreamer/jsonassert/1.5.1/jsonassert-1.5.1.jar:/home/chaitanya/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-core/6.1.1/spring-core-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-jcl/6.1.1/spring-jcl-6.1.1.jar:/home/chaitanya/.m2/repository/org/springframework/spring-test/6.1.1/spring-test-6.1.1.jar:/home/chaitanya/.m2/repository/org/xmlunit/xmlunit-core/2.9.1/xmlunit-core-2.9.1.jar:/home/chaitanya/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/home/chaitanya/.m2/repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/home/chaitanya/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/home/chaitanya/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/chaitanya/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/home/chaitanya/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/chaitanya"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/home/chaitanya/stock-portfolio-manager"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="/home/chaitanya/stock-portfolio-manager/target/surefire/surefirebooter-20261130194549294_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-1-24.04.1-Ubuntu"/>
+    <property name="user.name" value="chaitanya"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-44-generic"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="browser" value="firefox"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/home/chaitanya/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugs.launchpad.net/ubuntu/+source/openjdk-21"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="catalina.home" value="/tmp/tomcat.8082.7384684443682330921"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="/home/chaitanya/stock-portfolio-manager"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="138493"/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="catalina.base" value="/tmp/tomcat.8082.7384684443682330921"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Ubuntu"/>
+    <property name="java.vm.version" value="21.0.13.1+2-1-24.04.1-Ubuntu"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="CONSOLE_LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[stock-portfolio-manager] "/>
+  </properties>
+  <testcase name="TC08_deletePortfolioWithTransactions" classname="com.stockportfolio.app.e2e.WorkflowTest" time="7.936">
+    <failure message="Page URL expected to be&#10;Expected: http://localhost:8082/portfolio&#10;Received: http://localhost:8082/portfolio/delete/19&#10;&#10;Call log:&#10;  - Assert &quot;hasURL&quot; with timeout 5000ms&#10;    14 × locator resolved to &lt;html&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;http://localhost:8082/portfolio/delete/19&quot;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+Page URL expected to be
+Expected: http://localhost:8082/portfolio
+Received: http://localhost:8082/portfolio/delete/19
+
+Call log:
+  - Assert "hasURL" with timeout 5000ms
+    14 × locator resolved to <html>…</html>
+       - unexpected value "http://localhost:8082/portfolio/delete/19"
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:81)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:47)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:39)
+	at com.microsoft.playwright.impl.PageAssertionsImpl.hasURL(PageAssertionsImpl.java:67)
+	at com.microsoft.playwright.assertions.PageAssertions.hasURL(PageAssertions.java:207)
+	at com.stockportfolio.app.e2e.WorkflowTest.TC08_deletePortfolioWithTransactions(WorkflowTest.java:115)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    <system-out><![CDATA[2026-11-30 19:47:31 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.stockportfolio.app.e2e.WorkflowTest]: WorkflowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 19:47:31 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.stockportfolio.app.StockPortfolioApplication for test class com.stockportfolio.app.e2e.WorkflowTest
+2026-11-30 19:47:34 [http-nio-8082-exec-7] INFO  c.s.app.service.AuthService - New user registered: user53303_35
+2026-11-30 19:47:34 [http-nio-8082-exec-6] INFO  c.s.app.service.AuthService - User logged in: user53303_35
+2026-11-30 19:47:34 [http-nio-8082-exec-7] INFO  c.s.app.service.PortfolioService - Portfolio created: Busy by user53303_35
+2026-11-30 19:47:35 [http-nio-8082-exec-6] INFO  c.s.app.service.HoldingService - BUY 5 x AAPL at 100 in portfolio 19
+2026-11-30 19:47:35 [http-nio-8082-exec-4] INFO  c.s.app.service.MarketService - Fetching price for symbol: AAPL
+2026-11-30 19:47:35 [http-nio-8082-exec-7] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 1451, SQLState: 23000
+2026-11-30 19:47:35 [http-nio-8082-exec-7] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Cannot delete or update a parent row: a foreign key constraint fails (`stockportfolio_test`.`transactions`, CONSTRAINT `FKq5jdvnt1jh317pmxt617gtqxs` FOREIGN KEY (`portfolio_id`) REFERENCES `portfolios` (`id`))
+2026-11-30 19:47:35 [http-nio-8082-exec-7] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: could not execute statement [Cannot delete or update a parent row: a foreign key constraint fails (`stockportfolio_test`.`transactions`, CONSTRAINT `FKq5jdvnt1jh317pmxt617gtqxs` FOREIGN KEY (`portfolio_id`) REFERENCES `portfolios` (`id`))] [delete from portfolios where id=?]; SQL [delete from portfolios where id=?]; constraint [null]] with root cause
+java.sql.SQLIntegrityConstraintViolationException: Cannot delete or update a parent row: a foreign key constraint fails (`stockportfolio_test`.`transactions`, CONSTRAINT `FKq5jdvnt1jh317pmxt617gtqxs` FOREIGN KEY (`portfolio_id`) REFERENCES `portfolios` (`id`))
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:118)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1061)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1009)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1320)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:994)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:280)
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.performNonBatchedMutation(AbstractMutationExecutor.java:107)
+	at org.hibernate.engine.jdbc.mutation.internal.MutationExecutorSingleNonBatched.performNonBatchedOperations(MutationExecutorSingleNonBatched.java:40)
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:52)
+	at org.hibernate.persister.entity.mutation.DeleteCoordinator.doStaticDelete(DeleteCoordinator.java:267)
+	at org.hibernate.persister.entity.mutation.DeleteCoordinator.coordinateDelete(DeleteCoordinator.java:86)
+	at org.hibernate.persister.entity.AbstractEntityPersister.delete(AbstractEntityPersister.java:2971)
+	at org.hibernate.action.internal.EntityDeleteAction.execute(EntityDeleteAction.java:131)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:631)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:498)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:363)
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:39)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:127)
+	at org.hibernate.internal.SessionImpl.doFlush(SessionImpl.java:1415)
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:496)
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2325)
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:1988)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:439)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl.beforeCompletionCallback(JdbcResourceLocalTransactionCoordinatorImpl.java:169)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl$TransactionDriverControlImpl.commit(JdbcResourceLocalTransactionCoordinatorImpl.java:267)
+	at org.hibernate.engine.transaction.internal.TransactionImpl.commit(TransactionImpl.java:101)
+	at org.springframework.orm.jpa.JpaTransactionManager.doCommit(JpaTransactionManager.java:561)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:794)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:757)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.commitTransactionAfterReturning(TransactionAspectSupport.java:669)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:419)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:137)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:164)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:249)
+	at jdk.proxy2/jdk.proxy2.$Proxy138.delete(Unknown Source)
+	at com.stockportfolio.app.service.PortfolioService.deletePortfolio(PortfolioService.java:53)
+	at com.stockportfolio.app.controller.PortfolioController.deletePortfolio(PortfolioController.java:40)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:254)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:182)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:917)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:829)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at com.stockportfolio.app.security.JwtAuthFilter.doFilterInternal(JwtAuthFilter.java:50)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+]]></system-out>
+  </testcase>
+  <testcase name="TC05_navigation_portfoliosMarketHoldings" classname="com.stockportfolio.app.e2e.WorkflowTest" time="1.799">
+    <system-out><![CDATA[2026-11-30 19:47:41 [http-nio-8082-exec-6] INFO  c.s.app.service.AuthService - New user registered: user60700_36
+2026-11-30 19:47:41 [http-nio-8082-exec-7] INFO  c.s.app.service.AuthService - User logged in: user60700_36
+2026-11-30 19:47:41 [http-nio-8082-exec-6] INFO  c.s.app.service.PortfolioService - Portfolio created: Tech by user60700_36
+2026-11-30 19:47:41 [http-nio-8082-exec-7] INFO  c.s.app.service.MarketService - Fetching price for symbol: AAPL
+]]></system-out>
+  </testcase>
+  <testcase name="TC06_logout_thenProtectedPage_redirectsToLogin" classname="com.stockportfolio.app.e2e.WorkflowTest" time="6.131">
+    <failure message="Page URL expected to be&#10;Expected: http://localhost:8082/auth/login&#10;Received: http://localhost:8082/portfolio&#10;&#10;Call log:&#10;  - Assert &quot;hasURL&quot; with timeout 5000ms&#10;    14 × locator resolved to &lt;html&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;http://localhost:8082/portfolio&quot;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+Page URL expected to be
+Expected: http://localhost:8082/auth/login
+Received: http://localhost:8082/portfolio
+
+Call log:
+  - Assert "hasURL" with timeout 5000ms
+    14 × locator resolved to <html>…</html>
+       - unexpected value "http://localhost:8082/portfolio"
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:81)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:47)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:39)
+	at com.microsoft.playwright.impl.PageAssertionsImpl.hasURL(PageAssertionsImpl.java:67)
+	at com.microsoft.playwright.assertions.PageAssertions.hasURL(PageAssertions.java:207)
+	at com.stockportfolio.app.e2e.WorkflowTest.TC06_logout_thenProtectedPage_redirectsToLogin(WorkflowTest.java:94)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    <system-out><![CDATA[2026-11-30 19:47:42 [http-nio-8082-exec-9] INFO  c.s.app.service.AuthService - New user registered: user62485_37
+2026-11-30 19:47:43 [http-nio-8082-exec-1] INFO  c.s.app.service.AuthService - User logged in: user62485_37
+]]></system-out>
+  </testcase>
+  <testcase name="TC04_partialSell_keepsRemainingShares" classname="com.stockportfolio.app.e2e.WorkflowTest" time="6.614">
+    <error message="Error {&#10;  message=&apos;Timeout 5000ms exceeded.&#10;  name=&apos;TimeoutError&#10;  stack=&apos;TimeoutError: Timeout 5000ms exceeded.&#10;    at _ProgressController.run (/tmp/playwright-java-13576871155316735976/package/lib/coreBundle.js:13324:32)&#10;    at DispatcherConnection.dispatch (/tmp/playwright-java-13576871155316735976/package/lib/coreBundle.js:20521:44)&#10;}&#10;Call log:&#10;-   - waiting for locator(&quot;.card:has(h2:has-text(&apos;Current Holdings&apos;)) tr:has(td)&quot;).first().locator(&quot;input[name=quantity]&quot;)&#10;" type="com.microsoft.playwright.TimeoutError"><![CDATA[com.microsoft.playwright.TimeoutError: 
+Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at _ProgressController.run (/tmp/playwright-java-13576871155316735976/package/lib/coreBundle.js:13324:32)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-13576871155316735976/package/lib/coreBundle.js:20521:44)
+}
+Call log:
+-   - waiting for locator(".card:has(h2:has-text('Current Holdings')) tr:has(td)").first().locator("input[name=quantity]")
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.fill(FrameImpl.java:315)
+	at com.microsoft.playwright.impl.LocatorImpl.fill(LocatorImpl.java:280)
+	at com.microsoft.playwright.Locator.fill(Locator.java:3513)
+	at com.stockportfolio.app.e2e.WorkflowTest.TC04_partialSell_keepsRemainingShares(WorkflowTest.java:64)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at _ProgressController.run (/tmp/playwright-java-13576871155316735976/package/lib/coreBundle.js:13324:32)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-13576871155316735976/package/lib/coreBundle.js:20521:44)
+}
+Call log:
+-   - waiting for locator(".card:has(h2:has-text('Current Holdings')) tr:has(td)").first().locator("input[name=quantity]")
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:306)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 8 more
+]]></error>
+    <system-out><![CDATA[2026-11-30 19:47:48 [http-nio-8082-exec-1] INFO  c.s.app.service.AuthService - New user registered: user68635_38
+2026-11-30 19:47:49 [http-nio-8082-exec-9] INFO  c.s.app.service.AuthService - User logged in: user68635_38
+2026-11-30 19:47:49 [http-nio-8082-exec-1] INFO  c.s.app.service.PortfolioService - Portfolio created: Tech by user68635_38
+2026-11-30 19:47:49 [http-nio-8082-exec-9] INFO  c.s.app.service.HoldingService - BUY 10 x AAPL at 100 in portfolio 21
+2026-11-30 19:47:49 [http-nio-8082-exec-7] INFO  c.s.app.service.MarketService - Fetching price for symbol: AAPL
+]]></system-out>
+  </testcase>
+  <testcase name="TC02_criticalWorkflow_buyCheckPnlSell" classname="com.stockportfolio.app.e2e.WorkflowTest" time="1.898">
+    <system-out><![CDATA[2026-11-30 19:47:55 [http-nio-8082-exec-6] INFO  c.s.app.service.AuthService - New user registered: user75255_39
+2026-11-30 19:47:55 [http-nio-8082-exec-7] INFO  c.s.app.service.AuthService - User logged in: user75255_39
+2026-11-30 19:47:56 [http-nio-8082-exec-6] INFO  c.s.app.service.PortfolioService - Portfolio created: Tech by user75255_39
+2026-11-30 19:47:56 [http-nio-8082-exec-7] INFO  c.s.app.service.HoldingService - BUY 10 x AAPL at 100 in portfolio 22
+2026-11-30 19:47:56 [http-nio-8082-exec-3] INFO  c.s.app.service.MarketService - Fetching price for symbol: AAPL
+2026-11-30 19:47:56 [http-nio-8082-exec-8] INFO  c.s.app.service.HoldingService - SELL holding 8 from portfolio 22
+]]></system-out>
+  </testcase>
+  <testcase name="TC01_registerThenLogin_opensPortfolioPage" classname="com.stockportfolio.app.e2e.WorkflowTest" time="1.019">
+    <system-out><![CDATA[2026-11-30 19:47:57 [http-nio-8082-exec-9] INFO  c.s.app.service.AuthService - New user registered: user77139_40
+2026-11-30 19:47:57 [http-nio-8082-exec-1] INFO  c.s.app.service.AuthService - User logged in: user77139_40
+]]></system-out>
+  </testcase>
+  <testcase name="TC07_deleteEmptyPortfolio" classname="com.stockportfolio.app.e2e.WorkflowTest" time="1.433">
+    <system-out><![CDATA[2026-11-30 19:47:58 [http-nio-8082-exec-7] INFO  c.s.app.service.AuthService - New user registered: user78157_41
+2026-11-30 19:47:58 [http-nio-8082-exec-6] INFO  c.s.app.service.AuthService - User logged in: user78157_41
+2026-11-30 19:47:58 [http-nio-8082-exec-7] INFO  c.s.app.service.PortfolioService - Portfolio created: Old by user78157_41
+2026-11-30 19:47:59 [http-nio-8082-exec-8] INFO  c.s.app.service.PortfolioService - Portfolio deleted: 23
+]]></system-out>
+  </testcase>
+  <testcase name="TC03_sell_isRecordedAtMarketPrice" classname="com.stockportfolio.app.e2e.WorkflowTest" time="6.94">
+    <failure message="Locator expected to contain text&#10;Expected: $150.00&#10;Received: &#10;                AAPL&#10;                &#10;                    SELL&#10;                &#10;                10&#10;                $100.00&#10;                2026-11-30T19:48:01.083483&#10;            &#10;&#10;Call log:&#10;  - Assert &quot;containsText&quot; locator(&quot;.card:has(h2:has-text(&apos;Transaction History&apos;)) tr:has(td)&quot;).first() with timeout 5000ms&#10;  - waiting for locator(&quot;.card:has(h2:has-text(&apos;Transaction History&apos;)) tr:has(td)&quot;).first()&#10;    14 × locator resolved to &lt;tr&gt;…&lt;/tr&gt;&#10;       - unexpected value &quot;&#10;                AAPL&#10;                &#10;                    SELL&#10;                &#10;                10&#10;                $100.00&#10;                2026-11-30T19:48:01.083483&#10;            &quot;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+Locator expected to contain text
+Expected: $150.00
+Received: 
+                AAPL
+                
+                    SELL
+                
+                10
+                $100.00
+                2026-11-30T19:48:01.083483
+            
+
+Call log:
+  - Assert "containsText" locator(".card:has(h2:has-text('Transaction History')) tr:has(td)").first() with timeout 5000ms
+  - waiting for locator(".card:has(h2:has-text('Transaction History')) tr:has(td)").first()
+    14 × locator resolved to <tr>…</tr>
+       - unexpected value "
+                AAPL
+                
+                    SELL
+                
+                10
+                $100.00
+                2026-11-30T19:48:01.083483
+            "
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:81)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:47)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:39)
+	at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:75)
+	at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:1024)
+	at com.stockportfolio.app.e2e.WorkflowTest.TC03_sell_isRecordedAtMarketPrice(WorkflowTest.java:55)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    <system-out><![CDATA[2026-11-30 19:47:59 [http-nio-8082-exec-9] INFO  c.s.app.service.AuthService - New user registered: user79620_42
+2026-11-30 19:48:00 [http-nio-8082-exec-1] INFO  c.s.app.service.AuthService - User logged in: user79620_42
+2026-11-30 19:48:00 [http-nio-8082-exec-9] INFO  c.s.app.service.PortfolioService - Portfolio created: Tech by user79620_42
+2026-11-30 19:48:00 [http-nio-8082-exec-1] INFO  c.s.app.service.HoldingService - BUY 10 x AAPL at 100 in portfolio 24
+2026-11-30 19:48:00 [http-nio-8082-exec-6] INFO  c.s.app.service.MarketService - Fetching price for symbol: AAPL
+2026-11-30 19:48:01 [http-nio-8082-exec-2] INFO  c.s.app.service.HoldingService - SELL holding 9 from portfolio 24
+]]></system-out>
+  </testcase>
+</testsuite>
