@@ -1,0 +1,908 @@
+\documentclass[11pt,a4paper,oneside,openany]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small]{caption}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{3pt}
+
+% chapter headings like "Chapter 1: Introduction"
+\titleformat{\chapter}[block]{\centering\Huge\bfseries}{Chapter \thechapter:}{0.4em}{}
+\titlespacing*{\chapter}{0pt}{30pt}{30pt}
+
+\newcommand{\pass}{\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\fail}{\textcolor{red!70!black}{\ding{55}}}
+
+\definecolor{codebg}{RGB}{245,246,248}
+\lstset{
+  language=Java, basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!20}, keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape, stringstyle=\color{red!60!black},
+  breaklines=true, columns=fullflexible, showstringspaces=false
+}
+
+% bug report box
+\newenvironment{bugbox}[1]{%
+  \par\noindent\begin{tabular}{|>{\columncolor{black!5}\bfseries}L{3cm}|L{11.3cm}|}
+  \hline
+  \multicolumn{2}{|>{\columncolor{black!12}}l|}{\textbf{#1}}\\ \hline}{%
+  \end{tabular}\par\vspace{12pt}}
+
+\begin{document}
+
+%======================= COVER =======================
+\begin{titlepage}
+\centering
+{\LARGE\bfseries International Institute of Information\\[4pt] Technology, Bangalore\par}
+\vspace{1.6cm}
+\includegraphics[width=0.75\textwidth]{img/iiitb-logo.png}\par
+\vspace{1.6cm}
+{\Large\bfseries CSE 731: Software Testing\par}
+\vspace{0.6cm}
+\rule{0.75\textwidth}{0.4pt}\par
+\vspace{0.4cm}
+{\LARGE Final Project\par}
+\vspace{0.3cm}
+{\large\bfseries End-to-End Testing of a Stock Portfolio Manager\\ Web Application with Playwright (Java)\par}
+\vspace{0.4cm}
+\rule{0.75\textwidth}{0.4pt}\par
+\vspace{1.2cm}
+\begin{tabular}{ll}
+\textbf{\large Student Name} & \textbf{\large Student ID}\\[2pt]
+Chaitanya Nemade & MT2025032\\
+Parag Piprewar & MT2025083\\
+\end{tabular}\par
+\vspace{1.2cm}
+{\large\bfseries Lecturer in charge:\par}
+\vspace{0.2cm}
+{\Large Prof. Meenakshi D Souza\par}
+\vfill
+{\bfseries Submission Date : 30/11/2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+%======================= 1 =======================
+\chapter{Introduction}
+
+This project performs \textbf{end-to-end functional testing} of a full-stack web application. The
+application under test is a \textbf{Stock Portfolio Manager} built with \textbf{Java Spring Boot}, a
+\textbf{MySQL} database and server-rendered \textbf{Thymeleaf} pages. Users register, log in, create
+portfolios, buy and sell stocks, and see their profit and loss (P\&L) using live prices from the Finnhub
+stock API. An admin user can see all users and all transactions.
+
+The test suite is written with \textbf{Playwright for Java} and \textbf{JUnit~5}, and it runs on
+\textbf{Chromium} and \textbf{Firefox}. Every test case was designed with a technique from the course:
+\begin{itemize}
+  \item \textbf{Graph coverage}: the pages of the application are modelled as a state machine, and the
+        tests cover its edges and the critical buy--sell workflow.
+  \item \textbf{Input space partitioning} with Base Choice Coverage for the register and buy forms.
+  \item \textbf{Logic coverage} with Correlated Active Clause Coverage (CACC) for the predicates that
+        enable the Buy button and allow access to a portfolio.
+  \item \textbf{Bypass testing} (our main client-side technique): requests are sent straight to the
+        server, skipping the checks done in the browser.
+  \item \textbf{User-session data based testing}: the JWT session cookie is removed, tampered with,
+        forged, expired and replayed.
+  \item \textbf{Network failures}: the stock price service fails or goes down, and the browser goes offline.
+\end{itemize}
+
+We followed a \textbf{test $\rightarrow$ report $\rightarrow$ fix $\rightarrow$ re-test} approach.
+The tests were first run on the original application (\textbf{Run~1}), every failure was written up as
+a bug report, each bug was fixed in its own commit, and the same tests were run again (\textbf{Run~2}).
+The tests are plain scripted JUnit tests; no AI-based testing tools or agentic frameworks are part of
+the test suite.
+
+\section*{Deliverables in this report}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{5.6cm}l}
+\toprule
+\textbf{Requirement} & \textbf{Where}\\
+\midrule
+Application architecture diagram & Chapter 2\\
+Testing problems considered & Chapter 3\\
+Choice of tools and browser compatibility & Chapter 4\\
+List of test cases & Chapter 5\\
+Execution summary with pass/fail rates & Chapter 6\\
+Bug reports & Chapter 7\\
+Application and test screenshots & Chapter 8\\
+Repository (source, install steps, tests) & \href{https://github.com/Chaitanya020403/stock-portfolio-e2e-testing}{\small\texttt{\textcolor{blue!60!black}{github.com/Chaitanya020403/stock-portfolio-e2e-testing}}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================= 2 =======================
+\chapter{Application Under Test and Architecture}
+
+\section{The application}
+The application was developed by one of the team members (Chaitanya Nemade) as a project for another
+course. For this project the deployment files from that course (Docker, Jenkins, Ansible, Kubernetes, ELK)
+were removed, so the repository contains only the standalone web application and its tests.
+Table~\ref{tab:stack} lists the technology stack.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lL{7.6cm}l}
+\toprule
+\textbf{Tier} & \textbf{Technology} & \textbf{Version}\\
+\midrule
+Client & Thymeleaf HTML pages, CSS, small JavaScript form checks & Thymeleaf 3.1.2\\
+Server & Java, Spring Boot (Spring MVC) & 21, 3.2.0\\
+Security & Spring Security, JWT (HS256, 24 h expiry), BCrypt & jjwt 0.11.5\\
+Data access & Spring Data JPA, Hibernate & 6.3.1\\
+Database & MySQL Community Server & 8.0.46\\
+External service & Finnhub REST API (\texttt{/quote}) & --\\
+\bottomrule
+\end{tabular}
+\caption{Technology stack of the application under test}
+\label{tab:stack}
+\end{table}
+
+The application is about 1,450 lines of code (Java, HTML, CSS and configuration), organised in the
+usual Spring layers: controllers, services, repositories and entities.
+
+\section{Architecture}
+Figure~\ref{fig:arch} shows the tiers of the application and how the test harness connects to them.
+Spring Boot Test starts the real application on port 8082 with a separate test database. Playwright
+drives a real browser through the user interface, and also sends raw HTTP requests (with the same
+cookies) for the bypass tests. A small fake stock API replaces Finnhub during tests, and some tests read
+MySQL directly to check that an action really changed (or did not change) the stored data.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=0.75cm},
+  tier/.style={draw, dashed, rounded corners=4pt, inner sep=6pt},
+  lbl/.style={font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  test/.style={-{Stealth[length=2mm]}, orange!80!black, thick}]
+  % client
+  \node[box, fill=blue!6] (pages) at (0,0) {Thymeleaf pages\\ \tiny Login, Register, Portfolios,\\ \tiny Holdings, Market, Admin};
+  \node[box, fill=blue!6, below=0.4cm of pages] (js) {JavaScript checks\\ \tiny Buy button, \texttt{min}, \texttt{type=email}};
+  \node[box, fill=blue!6, below=0.4cm of js] (cookie) {Cookie \texttt{jwt}\\ \tiny HttpOnly, SameSite=Lax};
+  \node[tier, fit=(pages)(js)(cookie)] (client) {};
+  \node[lbl, above=0pt of client] {Client tier (browser)};
+  % server
+  \node[box, fill=green!6] (filter) at (5.3,0) {JwtAuthFilter\\ \tiny reads cookie, role checks};
+  \node[box, fill=green!6, below=0.4cm of filter] (ctrl) {Controllers\\ \tiny Auth, Portfolio, Holding,\\ \tiny Market, Admin};
+  \node[box, fill=green!6, below=0.4cm of ctrl] (svc) {Services + JPA repositories};
+  \node[tier, fit=(filter)(ctrl)(svc)] (server) {};
+  \node[lbl, above=0pt of server] {Server tier (Spring Boot, :8081 / :8082)};
+  % data
+  \node[box, fill=yellow!10] (db) at (10.4,-2.2) {MySQL 8\\ \tiny users, portfolios,\\ \tiny holdings, transactions};
+  \node[tier, fit=(db)] (data) {};
+  \node[lbl, above=0pt of data] {Data tier};
+  \node[box, fill=red!6] (api) at (10.4,0) {Stock price API\\ \tiny Finnhub / FakeStockApi :9099};
+  % arrows
+  \draw[arr] (pages.east) -- (filter.west);
+  \node[font=\tiny, align=center] at ($(pages.east)!0.5!(filter.west)+(0,-0.45)$) {HTTP\\ + cookie};
+  \draw[arr] (filter) -- (ctrl);
+  \draw[arr] (ctrl) -- (svc);
+  \draw[arr] (svc.east) -- (db.west);
+  \draw[arr] (ctrl.east) -- (api.west);
+  \draw[<->, thick] (pages) -- (js);
+  \draw[<->, thick] (js) -- (cookie);
+  % test harness
+  \node[draw, rounded corners=3pt, fill=orange!8, minimum width=14.6cm, minimum height=0.8cm, font=\scriptsize] (pw) at (5.2,-4.6)
+     {\textbf{JUnit 5 + Playwright (Java)} \quad Chromium $\bullet$ Firefox \quad | \quad \texttt{APIRequestContext} \quad | \quad \texttt{setOffline} \quad | \quad JdbcTemplate};
+  \draw[test] (pw.north -| client.south) -- node[left, font=\tiny] {drives UI, sets cookies} (client.south);
+  \draw[test] (pw.north -| server.south) -- node[right, font=\tiny] {raw HTTP (bypass)} (server.south);
+  \draw[test] (pw.north -| data.south) -- node[right, font=\tiny] {checks DB} (data.south);
+\end{tikzpicture}
+\caption{Application architecture and the test harness}
+\label{fig:arch}
+\end{figure}
+
+\section{Data model and endpoints}
+\begin{table}[H]
+\centering
+\begin{tabular}{lL{11cm}}
+\toprule
+\textbf{Table} & \textbf{Columns}\\
+\midrule
+\texttt{users} & \texttt{username} (unique), \texttt{email} (unique), \texttt{password} (BCrypt hash), \texttt{role} (USER / ADMIN), \texttt{created\_at}\\
+\texttt{portfolios} & \texttt{name}, \texttt{created\_at}, \texttt{user\_id} $\rightarrow$ users\\
+\texttt{holdings} & \texttt{stock\_symbol} (VARCHAR 10), \texttt{stock\_name}, \texttt{quantity}, \texttt{buy\_price} (DECIMAL 10,2), \texttt{portfolio\_id} $\rightarrow$ portfolios\\
+\texttt{transactions} & \texttt{stock\_symbol}, \texttt{action} (BUY / SELL), \texttt{quantity}, \texttt{price}, \texttt{executed\_at}, \texttt{portfolio\_id} $\rightarrow$ portfolios\\
+\bottomrule
+\end{tabular}
+\caption{MySQL tables}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lL{7.1cm}L{3.6cm}l}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose} & \textbf{Access}\\
+\midrule
+GET, POST & \texttt{/auth/register} & register form / create account & public\\
+GET, POST & \texttt{/auth/login} & login form / set JWT cookie & public\\
+GET & \texttt{/auth/logout} & clear the cookie & public\\
+GET & \texttt{/portfolio} & list own portfolios & user\\
+POST & \texttt{/portfolio/create}, \texttt{/portfolio/delete/\{id\}} & create / delete portfolio & owner\\
+GET & \texttt{/portfolio/\{id\}/holdings} & holdings, P\&L, history & owner\\
+POST & \texttt{/portfolio/\{id\}/holdings/add} & buy a stock & owner\\
+POST & \texttt{/portfolio/\{id\}/holdings/remove/\{hid\}} & sell a stock & owner\\
+GET & \texttt{/market/search?symbol=} & live price lookup & user\\
+GET & \texttt{/admin} & admin dashboard & admin\\
+\bottomrule
+\end{tabular}
+\caption{Pages and form endpoints of the application}
+\end{table}
+
+\paragraph{Session mechanism.} On login the server creates a JWT whose subject is the username and sends
+it in an HTTP-only cookie named \texttt{jwt}. On every request \texttt{JwtAuthFilter} reads the cookie,
+checks the signature and expiry, and loads the user and role. Ownership of a portfolio is checked in
+the service layer. In the original version, logout only deleted the cookie in the browser. The whole
+session is one cookie, which makes it a clear target for session data based testing.
+
+%======================= 3 =======================
+\chapter{Testing Problems Considered}
+
+\section{Approach}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[st/.style={draw, rounded corners=3pt, fill=blue!5, align=center, font=\small, minimum height=1.1cm, text width=2.2cm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+  \node[st] (a) {Design tests from \textbf{expected} behaviour};
+  \node[st, right=0.5cm of a] (b) {\textbf{Run 1}\\ original app\\ \footnotesize\texttt{v1-baseline}};
+  \node[st, right=0.5cm of b, fill=red!6] (c) {Bug reports\\ BUG-01 \dots\ 08};
+  \node[st, right=0.5cm of c] (d) {Fix\\ one commit\\ per bug};
+  \node[st, right=0.5cm of d, fill=green!8] (e) {\textbf{Run 2}\\ regression\\ \footnotesize\texttt{v2-fixed}};
+  \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+\end{tikzpicture}
+\caption{Testing approach used in this project}
+\end{figure}
+
+Tests assert the \emph{correct} behaviour, not what the application currently does. When the
+application is wrong the test fails, and the failure becomes a bug report. Both versions are tagged in
+git, so both runs can be repeated.
+
+\section{End-to-end workflows (graph coverage)}
+The application's pages are modelled as a state machine (Figure~\ref{fig:fsm}). Nodes are pages and
+edges are user actions. The test requirements are node coverage and edge coverage, plus the prime path
+of the critical workflow:
+Register $\rightarrow$ Login $\rightarrow$ Portfolios $\rightarrow$ Holdings (buy, check P\&L, sell)
+$\rightarrow$ transaction history.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  s/.style={draw, ellipse, minimum width=2.3cm, minimum height=0.8cm, fill=blue!5, font=\small},
+  arr/.style={-{Stealth[length=2mm]}, thick}, lab/.style={font=\scriptsize}]
+  \node[s] (reg) at (0,2.2) {Register};
+  \node[s] (log) at (0,0) {Login};
+  \node[s] (port) at (4.6,1.1) {Portfolios};
+  \node[s] (hold) at (9.6,2.6) {Holdings};
+  \node[s] (mkt) at (9.6,1.1) {Market};
+  \node[s] (adm) at (9.6,-0.4) {Admin};
+  \draw[arr] (reg) -- node[lab, left] {register} (log);
+  \draw[arr] (log) -- node[lab, above, sloped] {login} (port);
+  \draw[arr, dashed] (port.south) to[bend left=30] node[lab, below, sloped] {logout (any page)} (log.south east);
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick] (port) -- node[lab, above, sloped] {view holdings / back} (hold);
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick] (port) -- node[lab, above] {nav} (mkt);
+  \draw[arr] (port) -- node[lab, below, sloped] {nav (admin only)} (adm);
+  \draw[arr] (hold) to[out=20, in=-20, looseness=5] node[lab, right] {buy / sell} (hold);
+  \draw[arr] (mkt) to[out=20, in=-20, looseness=5] node[lab, right] {search} (mkt);
+  \draw[arr] (port) to[out=110, in=70, looseness=5] node[lab, above] {create / delete} (port);
+\end{tikzpicture}
+\caption{State machine of the web application used for graph coverage}
+\label{fig:fsm}
+\end{figure}
+
+Each workflow test checks the result at three levels: what the page shows, the URL the user ends up on,
+and, where it matters, the rows stored in MySQL.
+
+\section{Form validation (input space partitioning)}
+Table~\ref{tab:isp} shows the input domain model of the two forms. Base choices are in bold. With
+Base Choice Coverage, one test uses all base choices and every other test changes exactly one
+characteristic to a non-base block.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llL{7.6cm}}
+\toprule
+\textbf{Form} & \textbf{Characteristic} & \textbf{Blocks}\\
+\midrule
+Register & Username length & $<3$ \;|\; \textbf{3 to 50} \;|\; already taken\\
+ & Email & \textbf{valid} \;|\; invalid format\\
+ & Password length & $\le 5$ \;|\; $=6$ (boundary) \;|\; $\boldsymbol{>6}$\\
+\midrule
+Buy & Symbol & \textbf{known (AAPL)} \;|\; unknown (ZZZZQ) \;|\; longer than 10 chars\\
+ & Quantity & $\le 0$ \;|\; $=1$ (boundary) \;|\; $\boldsymbol{>1}$ \textbf{(10)}\\
+ & Price & $\le 0$ \;|\; $\boldsymbol{>0}$ \textbf{(100)}\\
+\bottomrule
+\end{tabular}
+\caption{Input domain model (base choices in bold)}
+\label{tab:isp}
+\end{table}
+
+Some blocks (invalid email, quantity $\le 0$, price $\le 0$) are blocked by the browser, so they can only
+be reached with bypass testing (Section~\ref{sec:bypass}).
+
+\section{Logic coverage of predicates}
+\textbf{P1} enables the Buy button in the browser:
+$\mathit{enabled} = s \land n \land q \land p$, where $s$ = symbol filled, $n$ = name filled,
+$q$ = quantity $>0$ and $p$ = price $>0$. For an AND, a clause determines the result only when all other
+clauses are true, so CACC needs the five rows in Table~\ref{tab:cacc}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccccl}
+\toprule
+\textbf{Row} & $s$ & $n$ & $q$ & $p$ & \textbf{P1} & \textbf{Major clause}\\
+\midrule
+TC21a & T & T & T & T & T & --\\
+TC21b & F & T & T & T & F & $s$\\
+TC21c & T & F & T & T & F & $n$\\
+TC21d & T & T & F (0) & T & F & $q$\\
+TC21e & T & T & T & F (0) & F & $p$\\
+\bottomrule
+\end{tabular}
+\caption{CACC test requirements for the Buy button predicate}
+\label{tab:cacc}
+\end{table}
+
+\textbf{P2} decides access to a portfolio on the server: $\mathit{allowed} = \mathit{loggedIn} \land \mathit{owner}$.
+Rows (T,T) and (T,F) are covered by TC22, and row (F,--) by TC29 and TC30.
+
+\section{Client-side technique: bypass testing}
+\label{sec:bypass}
+The browser stops some bad input: the Buy button stays disabled until the form is complete, number
+fields have \texttt{min}, and the email field has \texttt{type="email"}. An attacker can skip all of
+this by sending the HTTP request directly. In bypass testing we do exactly that with Playwright's
+\texttt{APIRequestContext}, which shares the logged-in browser's cookies. We then check the
+\textbf{database}, not only the response.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{L{3cm}L{8.6cm}l}
+\toprule
+\textbf{Level} & \textbf{What is bypassed} & \textbf{Tests}\\
+\midrule
+Value level & values the browser would not allow: quantity $-5$, price $0$, invalid email with a 1-character password & TC23--25\\
+Parameter level & a required parameter removed; a hidden id changed to another user's holding or portfolio & TC26--28\\
+Control-flow level & a POST sent without going through the login step & TC29\\
+\bottomrule
+\end{tabular}
+\caption{Bypass test cases by level}
+\end{table}
+
+The test that found the most serious bug (BUG-02) is shown below. The attacker uses their own
+portfolio id, which passes the ownership check, together with the victim's holding id:
+
+\begin{lstlisting}
+// attacker uses their OWN portfolio id with the victim's holding id
+context.clearCookies();
+loginAsNewUser();
+String attackerPortfolio = createPortfolio("Attacker");
+post("/portfolio/" + attackerPortfolio + "/holdings/remove/" + victimHolding, FormData.create());
+
+assertEquals(1, countHoldingsInDb(victimPortfolio));   // victim's stock must still be there
+\end{lstlisting}
+
+\section{User-session data based testing}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{5.2cm}L{6.6cm}l}
+\toprule
+\textbf{Change to the session cookie} & \textbf{Expected behaviour} & \textbf{Test}\\
+\midrule
+No cookie & redirected to the login page & TC30\\
+Last character of the signature changed & no access & TC31\\
+Token signed with a wrong secret & no access & TC32\\
+Token expired one minute ago (real secret) & no access & TC33\\
+Old token put back after logout & no access & TC34\\
+\bottomrule
+\end{tabular}
+\caption{Session data changes and the derived test cases}
+\end{table}
+
+Because the tests start the application themselves, they know the real JWT secret and can create
+correctly signed tokens with chosen properties, such as an expired token.
+
+\section{Network failures}
+The fake stock API can return HTTP 500 for every request (TC35) or be stopped completely (TC36).
+In both cases the application must keep working and tell the user that the price is not available.
+TC37 switches the browser context offline with \texttt{setOffline(true)} while a form is submitted, and
+checks that no data was created and the application works again after reconnecting.
+
+\section{Test design decisions}
+\begin{itemize}
+  \item \textbf{Isolation}: tests use the database \texttt{stockportfolio\_test}, created fresh on every
+        run (\texttt{ddl-auto=create-drop}). Real data is never touched.
+  \item \textbf{Repeatable prices}: \texttt{FakeStockApi} (JDK HTTP server, port 9099) returns fixed
+        prices (AAPL \$150, MSFT \$400, TSLA \$200) and price 0 for unknown symbols, like Finnhub does.
+        This makes exact P\&L checks possible.
+  \item \textbf{Independent tests}: every test registers its own new user, so tests do not depend on
+        each other's order or data.
+  \item \textbf{Evidence}: a full-page screenshot is saved after every test, per browser and run.
+  \item \textbf{Not used}: mutation testing and symbolic/concolic testing work at unit level and do not
+        fit end-to-end browser testing; performance testing is outside the functional scope.
+\end{itemize}
+
+%======================= 4 =======================
+\chapter{Tool Selection and Test Environment}
+
+\section{Choice of tool}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{3cm}L{3.9cm}L{3.6cm}L{3.6cm}}
+\toprule
+\textbf{Need} & \textbf{Playwright (Java)} & \textbf{Selenium} & \textbf{Cypress}\\
+\midrule
+Same language as the app & yes, Java + JUnit 5 & yes, Java & JavaScript only\\
+Bypass requests & built-in \texttt{APIRequestContext} sharing browser cookies & needs a separate HTTP client & \texttt{cy.request}\\
+Cookie / session control & \texttt{addCookies}, \texttt{clearCookies}, new context per test & possible, more code & possible\\
+Offline / network & \texttt{setOffline} built in & needs a proxy or CDP & \texttt{cy.intercept}\\
+Waiting & auto-waits on every action and assertion & explicit waits & auto-waits\\
+Browsers & Chromium, Firefox, WebKit & all, via drivers & Chromium, Firefox\\
+\bottomrule
+\end{tabular}
+\caption{Comparison of the allowed automation tools for our needs}
+\end{table}
+
+\textbf{Playwright for Java} was chosen because one tool covers every problem in Chapter~3, and the tests
+live in the same Maven project as the application. \textbf{Spring Boot Test} starts the real application
+before the tests, so a single command (\texttt{mvn test}) runs everything. Postman was not needed because
+Playwright's request API sends the bypass requests. \texttt{JdbcTemplate} is used to check database rows,
+and the \texttt{jjwt} library is used to build the forged and expired test tokens.
+
+\section{Test environment}
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Value}\\
+\midrule
+Operating system & Ubuntu 24.04.5 LTS\\
+Java / Maven & OpenJDK 21.0.13 / Apache Maven 3.8.7\\
+Playwright for Java & 1.65.1\\
+JUnit & 5.10.1 (from Spring Boot 3.2.0)\\
+MySQL & 8.0.46, test database \texttt{stockportfolio\_test}\\
+Application under test & Spring Boot, profile \texttt{test}, port 8082\\
+Stock price service & \texttt{FakeStockApi} on port 9099\\
+Execution & headless, one browser per run, default timeout 5\,s, no retries\\
+Artefacts & JUnit XML report and full-page screenshot for every test\\
+\bottomrule
+\end{tabular}
+\caption{Test environment}
+\end{table}
+
+\section{Browser compatibility}
+All 41 test executions were run on each browser, on both versions of the application.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llcccr}
+\toprule
+\textbf{Browser} & \textbf{Engine (version)} & \textbf{Run} & \textbf{Passed} & \textbf{Failed} & \textbf{Time}\\
+\midrule
+Chromium & Chrome for Testing 159.0.8154.6 & Run 1 & 28 & 13 & 104.8\,s\\
+Firefox & Firefox 159.0 (Gecko) & Run 1 & 28 & 13 & 136.8\,s\\
+Chromium & Chrome for Testing 159.0.8154.6 & Run 2 & 41 & 0 & 45.7\,s\\
+Firefox & Firefox 159.0 (Gecko) & Run 2 & 41 & 0 & 78.3\,s\\
+\bottomrule
+\end{tabular}
+\caption{Results per browser (time = sum of test durations)}
+\end{table}
+
+\paragraph{Findings.} The application behaves \textbf{the same in both browsers}: the same 13 tests
+fail in Run~1 and all tests pass in Run~2, so no defect is browser-specific. All failures come from
+server-side logic. The JavaScript form checks, \texttt{confirm()} dialogs, cookies and offline mode
+behaved the same in Chromium and Firefox. Firefox was about 1.3 to 1.7 times slower, mainly because
+of slower browser start-up. Run~1 takes longer than Run~2 because each failing test waits for its
+5-second timeout. WebKit was not part of our scope.
+
+%======================= 5 =======================
+\chapter{Test Cases}
+
+Table~\ref{tab:tc} lists all test cases. TC21 is a parameterised test with five rows, so there are
+37 test cases and 41 executions per browser. The last four columns give the result on Chromium (C)
+and Firefox (F) in Run~1 (original application) and Run~2 (fixed application). Failing test cases
+reference the bug report they produced.
+
+{\small
+\begin{longtable}{L{1.1cm}L{4.6cm}L{5cm}cccc}
+\caption{List of test cases}\label{tab:tc}\\
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{Run 1}} & \multicolumn{2}{c}{\textbf{Run 2}}\\
+\textbf{ID} & \textbf{Test case} & \textbf{Expected result} & \textbf{C} & \textbf{F} & \textbf{C} & \textbf{F}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Test case} & \textbf{Expected result} & \textbf{C} & \textbf{F} & \textbf{C} & \textbf{F}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\footnotesize continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{7}{l}{\textbf{Graph coverage: workflows} (\texttt{WorkflowTest})}\\
+TC01 & Register, then log in & success message; portfolio page opens & \pass & \pass & \pass & \pass\\
+TC02 & Critical workflow: create portfolio, buy 10 AAPL at \$100, check P\&L, sell & value \$1500.00, P\&L \$500.00; holding gone after sell; BUY and SELL in history & \pass & \pass & \pass & \pass\\
+TC03 & Sell a holding & SELL recorded at market price \$150.00 (BUG-05) & \fail & \fail & \pass & \pass\\
+TC04 & Sell 4 of 10 shares & 6 shares remain (BUG-05) & \fail & \fail & \pass & \pass\\
+TC05 & Portfolios $\rightarrow$ Market (search) $\rightarrow$ Portfolios $\rightarrow$ Holdings & every page opens; AAPL price \$150.0 & \pass & \pass & \pass & \pass\\
+TC06 & Log out, then open \texttt{/portfolio} & redirected to login (BUG-04) & \fail & \fail & \pass & \pass\\
+TC07 & Delete an empty portfolio & portfolio removed & \pass & \pass & \pass & \pass\\
+TC08 & Delete a portfolio that has transactions & portfolio removed (BUG-03) & \fail & \fail & \pass & \pass\\
+\midrule
+\multicolumn{7}{l}{\textbf{Graph coverage: roles} (\texttt{AdminTest})}\\
+TC09 & Admin opens the dashboard & dashboard with user list (BUG-01) & \fail & \fail & \pass & \pass\\
+TC10 & Normal user opens \texttt{/admin} & no Admin link; HTTP 403 & \pass & \pass & \pass & \pass\\
+\midrule
+\multicolumn{7}{l}{\textbf{Input space partitioning} (\texttt{InputSpaceTest})}\\
+TC11 & Register, all base choices & redirected to login with success message & \pass & \pass & \pass & \pass\\
+TC12 & Username ``ab'' (too short) & error message on register page (BUG-04) & \fail & \fail & \pass & \pass\\
+TC13 & Password with 5 characters & error message (BUG-04) & \fail & \fail & \pass & \pass\\
+TC14 & Password with exactly 6 characters & accepted & \pass & \pass & \pass & \pass\\
+TC15 & Username already taken & ``Username already taken'' & \pass & \pass & \pass & \pass\\
+TC16 & Buy, all base choices & holding added & \pass & \pass & \pass & \pass\\
+TC17 & Buy with quantity 1 & holding with quantity 1 & \pass & \pass & \pass & \pass\\
+TC18 & Buy with an 11-character symbol & error message, nothing saved (BUG-08) & \fail & \fail & \pass & \pass\\
+TC19 & Buy unknown symbol ZZZZQ & error message, nothing saved (BUG-06) & \fail & \fail & \pass & \pass\\
+TC20 & Market search for unknown symbol & error message (BUG-06) & \fail & \fail & \pass & \pass\\
+\midrule
+\multicolumn{7}{l}{\textbf{Logic coverage, CACC} (\texttt{LogicCoverageTest})}\\
+TC21a--e & Buy button for the 5 CACC rows & enabled only when all 4 clauses are true & \pass & \pass & \pass & \pass\\
+TC22 & Logged in but not the owner opens a portfolio & owner sees it; other user does not & \pass & \pass & \pass & \pass\\
+\midrule
+\multicolumn{7}{l}{\textbf{Bypass testing} (\texttt{BypassTest})}\\
+TC23 & POST buy with quantity $-5$ & nothing saved in DB & \pass & \pass & \pass & \pass\\
+TC24 & POST buy with price 0 & nothing saved in DB & \pass & \pass & \pass & \pass\\
+TC25 & POST register with invalid email and 1-char password & no user created & \pass & \pass & \pass & \pass\\
+TC26 & POST buy without the quantity parameter & nothing saved in DB & \pass & \pass & \pass & \pass\\
+TC27 & Sell another user's holding using own portfolio id & victim's holding unchanged (BUG-02) & \fail & \fail & \pass & \pass\\
+TC28 & Delete another user's portfolio & portfolio still exists & \pass & \pass & \pass & \pass\\
+TC29 & POST buy without logging in & nothing saved in DB & \pass & \pass & \pass & \pass\\
+\midrule
+\multicolumn{7}{l}{\textbf{User-session data} (\texttt{SessionTest})}\\
+TC30 & Open \texttt{/portfolio} with no cookie & redirected to login (BUG-04) & \fail & \fail & \pass & \pass\\
+TC31 & Tampered JWT signature & no access & \pass & \pass & \pass & \pass\\
+TC32 & JWT signed with a wrong secret & no access & \pass & \pass & \pass & \pass\\
+TC33 & Expired JWT & no access & \pass & \pass & \pass & \pass\\
+TC34 & Old JWT replayed after logout & no access (BUG-07) & \fail & \fail & \pass & \pass\\
+\midrule
+\multicolumn{7}{l}{\textbf{Network failures} (\texttt{NetworkTest})}\\
+TC35 & Stock API returns HTTP 500 & holdings page works; price shows N/A & \pass & \pass & \pass & \pass\\
+TC36 & Stock API is down & ``Could not fetch'' error message & \pass & \pass & \pass & \pass\\
+TC37 & Browser offline while creating a portfolio & nothing created; works after reconnect & \pass & \pass & \pass & \pass\\
+\end{longtable}
+}
+
+%======================= 6 =======================
+\chapter{Test Execution Summary}
+
+The suite was run on 30 November 2026 with the script \texttt{run-tests.sh}. It runs
+\texttt{mvn test} once with \texttt{-Dbrowser=chromium} and once with \texttt{-Dbrowser=firefox},
+and saves the JUnit reports. Run~1 used the original application (tag \texttt{v1-baseline}) and Run~2 the fixed
+application (tag \texttt{v2-fixed}).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+ & \textbf{Executed} & \textbf{Passed} & \textbf{Failed} & \textbf{Pass rate}\\
+\midrule
+Run 1, both browsers & 82 & 56 & 26 & 68.3\,\%\\
+Run 1, distinct test cases & 37 & 24 & 13 & 64.9\,\%\\
+Run 2, both browsers & 82 & 82 & 0 & 100.0\,\%\\
+Run 2, distinct test cases & 37 & 37 & 0 & 100.0\,\%\\
+\bottomrule
+\end{tabular}
+\caption{Overall result}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Suite (Run 1, per browser)} & \textbf{Executions} & \textbf{Passed} & \textbf{Failed} & \textbf{Pass rate} & \textbf{Run 2}\\
+\midrule
+Graph coverage (workflow + admin) & 10 & 5 & 5 & 50.0\,\% & 100\,\%\\
+Input space partitioning & 10 & 5 & 5 & 50.0\,\% & 100\,\%\\
+Logic coverage (CACC) & 6 & 6 & 0 & 100.0\,\% & 100\,\%\\
+Bypass testing & 7 & 6 & 1 & 85.7\,\% & 100\,\%\\
+Session data & 5 & 3 & 2 & 60.0\,\% & 100\,\%\\
+Network failures & 3 & 3 & 0 & 100.0\,\% & 100\,\%\\
+\midrule
+\textbf{Total} & \textbf{41} & \textbf{28} & \textbf{13} & \textbf{68.3\,\%} & \textbf{100\,\%}\\
+\bottomrule
+\end{tabular}
+\caption{Results per test suite (identical for Chromium and Firefox)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, width=12cm, height=7cm, bar width=11pt,
+  xmin=0, xmax=12, xlabel={Test executions (Run 1, per browser)},
+  symbolic y coords={Network,Session,Bypass,Logic,ISP,Graph},
+  ytick=data, legend style={at={(0.98,0.05)}, anchor=south east, font=\small},
+  nodes near coords, nodes near coords style={font=\scriptsize, white},
+  every node near coord/.append style={xshift=-6pt}]
+\addplot[fill=green!50!black, draw=black] coordinates {(3,Network) (3,Session) (6,Bypass) (6,Logic) (5,ISP) (5,Graph)};
+\addplot[fill=red!70!black, draw=black] coordinates {(0,Network) (2,Session) (1,Bypass) (0,Logic) (5,ISP) (5,Graph)};
+\legend{Passed, Failed}
+\end{axis}
+\end{tikzpicture}
+\caption{Passed and failed executions per suite in Run 1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=11cm, height=6cm, bar width=22pt, ymin=0, ymax=110,
+  ylabel={Pass rate (\%)}, symbolic x coords={Chromium,Firefox}, xtick=data,
+  enlarge x limits=0.5, legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\small},
+  nodes near coords, nodes near coords style={font=\small}]
+\addplot[fill=red!60!black] coordinates {(Chromium,68.3) (Firefox,68.3)};
+\addplot[fill=green!50!black] coordinates {(Chromium,100) (Firefox,100)};
+\legend{Run 1 (original), Run 2 (fixed)}
+\end{axis}
+\end{tikzpicture}
+\caption{Pass rate before and after the bug fixes}
+\end{figure}
+
+\paragraph{Interpretation.} All Run~1 failures are \textbf{real application defects}: no test failed
+because of timing or the environment, and every failure happened in both browsers. The 13 failing test
+cases correspond to 8 distinct bugs (Chapter~7); BUG-04 explains four of them. The server-side value
+checks (TC23--TC26) and the core session protections (tampered, forged and expired tokens) were already
+correct, and so were the Buy button logic and the price-service failure handling. The weakest areas
+were authorization between users and error handling.
+
+\paragraph{The most serious bugs were found by client-side techniques.} BUG-02 (selling another user's
+stock) was found only by bypass testing, and BUG-07 (token valid after logout) only by session data
+testing. Normal UI tests cannot find them, because the UI never sends these requests.
+
+\paragraph{Regression.} After the 8 fix commits, Run~2 passed all 82 executions. This confirms every fix
+and shows that the fixes did not break other features.
+
+%======================= 7 =======================
+\chapter{Bug Reports}
+
+Severity reflects the impact on users or data: \textbf{Critical} means another user's data can be
+changed, \textbf{High} means a main feature is unusable or a security weakness, \textbf{Medium} means
+wrong data or poor error handling, and \textbf{Low} means a minor validation issue. All bugs were
+reproduced on Chromium 159 and Firefox 159 against tag \texttt{v1-baseline}, and verified as fixed in
+Run~2.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llL{6.2cm}L{2.2cm}l}
+\toprule
+\textbf{ID} & \textbf{Severity} & \textbf{Summary} & \textbf{Found by} & \textbf{Fix}\\
+\midrule
+BUG-01 & High & Admin dashboard does not exist (no controller) & TC09 & \texttt{9ce98b5}\\
+BUG-02 & Critical & A user can sell another user's stock & TC27 & \texttt{d43607d}\\
+BUG-03 & High & Portfolio with transactions cannot be deleted & TC08 & \texttt{be50995}\\
+BUG-04 & Medium & Errors and logged-out access show a blank 403 page & TC06, 12, 13, 30 & \texttt{3eebfc0}\\
+BUG-05 & Medium & Sell always sells everything, at the buy price & TC03, TC04 & \texttt{1fa15b9}\\
+BUG-06 & Medium & Unknown stock symbols are accepted with price \$0 & TC19, TC20 & \texttt{61bfb6f}\\
+BUG-07 & High & Login token still works after logout & TC34 & \texttt{0ea0f62}\\
+BUG-08 & Low & Symbol longer than 10 characters causes a DB error & TC18 & \texttt{36ce240}\\
+\bottomrule
+\end{tabular}
+\caption{Bug summary (fix = commit in the repository)}
+\end{table}
+
+\begin{bugbox}{BUG-01: Admin dashboard does not exist}
+Severity & High\\ \hline
+Component & \texttt{controller/} (no \texttt{AdminController}), \texttt{templates/admin/dashboard.html}\\ \hline
+Steps & 1. Register a user and set its role to ADMIN. 2. Log in. 3. Click \emph{Admin} in the menu.\\ \hline
+Expected & Admin dashboard with all users, portfolio count and transactions.\\ \hline
+Actual & Blank page with HTTP 403 (Figure~\ref{fig:bug01}). The template exists, but no controller serves \texttt{/admin}.\\ \hline
+Fix & Added \texttt{AdminController} and a query that loads transactions together with their portfolio.\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-02: A user can sell another user's stock}
+Severity & Critical\\ \hline
+Component & \texttt{HoldingService.removeHolding}\\ \hline
+Steps & 1. User A buys AAPL. 2. User B logs in and creates a portfolio. 3. User B sends \texttt{POST /portfolio/\{B's portfolio\}/holdings/remove/\{A's holding\}}.\\ \hline
+Expected & Request rejected; A's holding unchanged.\\ \hline
+Actual & A's holding is deleted and a SELL is written to B's history.\\ \hline
+Root cause & The service checks that B owns the portfolio in the URL, but not that the holding belongs to that portfolio.\\ \hline
+Fix & Throw \texttt{AccessDeniedException} unless \texttt{holding.portfolio.id == portfolioId}.\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-03: Portfolio with transactions cannot be deleted}
+Severity & High\\ \hline
+Component & \texttt{entity/Portfolio.java}\\ \hline
+Steps & 1. Create a portfolio. 2. Buy any stock. 3. Delete the portfolio.\\ \hline
+Expected & Portfolio and its data deleted.\\ \hline
+Actual & Blank error page; server log: \texttt{Cannot delete or update a parent row: a foreign key constraint fails}.\\ \hline
+Root cause & Holdings were deleted with the portfolio (cascade) but transactions were not.\\ \hline
+Fix & Added the \texttt{transactions} list to \texttt{Portfolio} with \texttt{cascade = ALL}.\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-04: Errors and logged-out access show a blank 403 page}
+Severity & Medium\\ \hline
+Component & \texttt{config/SecurityConfig.java}, \texttt{AuthController.register}\\ \hline
+Steps & a) Without logging in, open \texttt{/portfolio}. b) Register with username ``ab''.\\ \hline
+Expected & a) Redirect to the login page. b) Clear error message on the register page.\\ \hline
+Actual & Blank page with HTTP 403 in both cases.\\ \hline
+Root cause & Spring's \texttt{/error} page was not permitted by the security rules, so every error turned into 403; there was no login entry point for anonymous users; validation errors were not handled.\\ \hline
+Fix & Permit \texttt{/error}, redirect anonymous users to \texttt{/auth/login}, add an error page, and show validation messages with \texttt{BindingResult} (Figure~\ref{fig:bug04}).\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-05: Sell always sells everything, at the buy price}
+Severity & Medium\\ \hline
+Component & \texttt{HoldingService.removeHolding}, \texttt{holdings/list.html}\\ \hline
+Steps & 1. Buy 10 AAPL at \$100 (market price \$150). 2. Click \emph{Sell}.\\ \hline
+Expected & The user chooses how many shares to sell; the SELL is recorded at the market price.\\ \hline
+Actual & No quantity field; all 10 shares sold and recorded at \$100 (Figure~\ref{fig:bug05}).\\ \hline
+Fix & Added a quantity field; the server checks $1 \le$ qty $\le$ owned, uses the market price (buy price if the API is down), and reduces or removes the holding.\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-06: Unknown stock symbols are accepted}
+Severity & Medium\\ \hline
+Component & \texttt{MarketService.getStockQuote}, \texttt{HoldingService.addHolding}\\ \hline
+Steps & Buy symbol ``ZZZZQ'', or search ``ZZZZQ'' on the Market page.\\ \hline
+Expected & Error ``Unknown stock symbol''.\\ \hline
+Actual & The holding is saved and shows price \$0 (full loss); the market page shows \$0.0.\\ \hline
+Root cause & Finnhub returns price 0 for unknown symbols and the application did not check for it.\\ \hline
+Fix & Treat price 0 as unknown; check the symbol before saving a purchase (Figure~\ref{fig:market}).\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-07: Login token still works after logout}
+Severity & High\\ \hline
+Component & \texttt{AuthController.logout}, \texttt{security/JwtUtil.java}\\ \hline
+Steps & 1. Log in and copy the \texttt{jwt} cookie. 2. Log out. 3. Put the copied cookie back and open \texttt{/portfolio}.\\ \hline
+Expected & No access.\\ \hline
+Actual & Full access. A copied token stays valid for its whole 24-hour lifetime.\\ \hline
+Root cause & Logout only cleared the cookie in the browser; the server did not remember it.\\ \hline
+Fix & Logout adds the token to a list of logged-out tokens, which \texttt{validateToken} rejects.\\ \hline
+\end{bugbox}
+
+\begin{bugbox}{BUG-08: Symbol longer than 10 characters causes a database error}
+Severity & Low\\ \hline
+Component & \texttt{dto/HoldingRequest.java}, \texttt{HoldingController.addHolding}\\ \hline
+Steps & Buy with symbol ``ABCDEFGHIJK'' (11 characters).\\ \hline
+Expected & Error ``Symbol must be at most 10 characters''.\\ \hline
+Actual & Blank error page; the column is \texttt{VARCHAR(10)} and the insert fails.\\ \hline
+Fix & Added \texttt{@Size(max = 10)} and \texttt{@NotNull} to the buy form and show the error on the page.\\ \hline
+\end{bugbox}
+
+%======================= 8 =======================
+\chapter{Application Test Results}
+
+The screenshots below were saved automatically by the test suite (Chromium) after each test. They
+are stored in the repository under \texttt{test-results/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth, trim=0 330 0 0, clip]{img/fig_portfolios.png}
+\caption{Portfolio page after registration and login (TC01)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{img/bug05_after.png}
+\caption{TC04 in Run 2: 4 of 10 AAPL sold at the market price \$150.00, 6 shares remain, P\&L \$300.00}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\fbox{\includegraphics[width=\textwidth, trim=0 300 0 0, clip]{img/bug01_before.png}}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\textwidth, trim=0 1150 0 0, clip]{img/bug01_after.png}
+\end{minipage}
+\caption{BUG-01, TC09: Run 1 shows a blank 403 page (left); Run 2 shows the admin dashboard (right)}
+\label{fig:bug01}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{img/bug05_before.png}
+\caption{BUG-05, TC03 in Run 1: the whole holding is sold and the SELL is recorded at the buy price \$100.00}
+\label{fig:bug05}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth, trim=300 60 300 60, clip]{img/bug04_after.png}
+\caption{BUG-04, TC12 in Run 2: the register form now shows a clear validation message}
+\label{fig:bug04}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth, trim=0 300 0 0, clip]{img/fig_market_error.png}
+\caption{BUG-06, TC20 in Run 2: an unknown symbol is reported instead of showing \$0.0}
+\label{fig:market}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth, trim=300 200 300 200, clip]{img/fig_access_denied.png}
+\caption{Logic coverage TC22 (owner = false): another user's portfolio is refused with a clear message}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{img/fig_price_down.png}
+\caption{Network test TC35: the stock API returns HTTP 500, the page still works and prices show N/A}
+\end{figure}
+
+%======================= 9 =======================
+\chapter{Conclusion}
+
+A Spring Boot stock portfolio web application was tested end to end with 37 Playwright test cases
+(41 executions) on Chromium and Firefox. Each test case was designed with a technique from the course:
+graph coverage of the page state machine, input space partitioning with Base Choice Coverage, CACC
+logic coverage, bypass testing and user-session data based testing on the client side, and network
+failure tests.
+
+The first run on the original application passed \textbf{68.3\,\%} of the executions and found
+\textbf{8 defects}, with identical results in both browsers. Two of them are security problems (selling
+another user's stock and a login token that keeps working after logout), and both were found only by
+the client-side techniques. The others were a missing admin page, a portfolio that could not be deleted,
+wrong sell behaviour, missing error handling and missing input validation. Each bug was fixed in its own
+commit, and the second run passed \textbf{100\,\%} of the executions in both browsers. Because the tests
+assert the correct behaviour, they also serve as regression tests for future changes.
+
+\paragraph{Limitation.} The list of logged-out tokens (BUG-07 fix) is kept in memory and is cleared when
+the server restarts; a production system would keep it in a database or cache.
+
+For the source code, installation steps and the test cases, please refer to our
+\href{https://github.com/Chaitanya020403/stock-portfolio-e2e-testing}{\textcolor{blue!60!black}{\underline{GitHub repository}}}.
+
+%======================= APPENDIX =======================
+\appendix
+\titleformat{\chapter}[block]{\centering\Huge\bfseries}{Appendix \thechapter:}{0.4em}{}
+\chapter{Running the Tests}
+
+\begin{lstlisting}[language=bash]
+git clone https://github.com/Chaitanya020403/stock-portfolio-e2e-testing.git
+cd stock-portfolio-e2e-testing
+
+# databases (as MySQL root)
+#   CREATE DATABASE stockportfolio;  CREATE DATABASE stockportfolio_test;
+#   GRANT ALL PRIVILEGES ON stockportfolio.*      TO 'stockuser'@'localhost';
+#   GRANT ALL PRIVILEGES ON stockportfolio_test.* TO 'stockuser'@'localhost';
+
+cp .env.example .env        # set DB user/password, JWT_SECRET, FINNHUB_API_KEY
+
+# install Playwright browsers (one time)
+mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI \
+    -Dexec.classpathScope=test -Dexec.args="install chromium firefox"
+
+# run the tests (starts the app on port 8082 automatically)
+mvn test -Dbrowser=chromium        # or -Dbrowser=firefox
+./run-tests.sh run2                # both browsers, saves results, prints summary
+
+# run the tests against the original (buggy) version
+git checkout v1-baseline && mvn test
+\end{lstlisting}
+
+\end{document}
