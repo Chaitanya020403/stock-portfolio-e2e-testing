@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSE731 Project Slides</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  body { margin: 0; font-family: "DejaVu Sans", Arial, sans-serif; color: #1a1a2e; }
+  .slide { width: 1280px; height: 720px; box-sizing: border-box; padding: 50px 70px; page-break-after: always;
+           position: relative; overflow: hidden; background: #fff; }
+  .slide h1 { font-size: 40px; margin: 0 0 24px; color: #1a1a2e; border-bottom: 4px solid #e2b007; padding-bottom: 10px; }
+  .slide p, .slide li { font-size: 24px; line-height: 1.5; }
+  .slide li { margin-bottom: 8px; }
+  .num { position: absolute; bottom: 20px; right: 40px; font-size: 16px; color: #888; }
+  table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  th, td { border: 1px solid #bbb; padding: 8px 12px; text-align: left; }
+  th { background: #1a1a2e; color: #fff; }
+  .pass { color: #138a36; font-weight: bold; }
+  .fail { color: #c0392b; font-weight: bold; }
+  .title { background: #1a1a2e; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .title h1 { color: #fff; border: none; font-size: 50px; }
+  .title p { font-size: 26px; margin: 6px 0; }
+  .flow { display: flex; align-items: center; gap: 14px; margin: 30px 0; }
+  .flow div { flex: 1; background: #f0f2f8; border: 2px solid #1a1a2e; border-radius: 10px; padding: 18px 10px;
+              text-align: center; font-size: 22px; }
+  .flow span { font-size: 30px; }
+  .bar { height: 38px; color: #fff; font-size: 20px; line-height: 38px; padding-left: 10px; border-radius: 4px; }
+  .two { display: flex; gap: 24px; }
+  .two > div { flex: 1; }
+  .two img { width: 100%; border: 1px solid #999; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9em; background: #f2f2f2; padding: 0 4px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="slide title">
+  <p style="font-size:22px">CSE731 Software Testing &mdash; Final Project</p>
+  <h1>End-to-End Testing of a<br>Stock Portfolio Manager</h1>
+  <p>Playwright (Java) + JUnit 5 &nbsp;|&nbsp; Chromium &amp; Firefox</p>
+  <br>
+  <p>Chaitanya Nemade (MT2025032) &nbsp;&nbsp;&bull;&nbsp;&nbsp; Parag Piprewar (MT2025083)</p>
+</div>
+
+<!-- 2 -->
+<div class="slide">
+  <h1>Application Under Test</h1>
+  <div class="two">
+    <div>
+      <ul>
+        <li>Register / login (JWT cookie)</li>
+        <li>Create &amp; delete portfolios</li>
+        <li>Buy / sell stocks, live P&amp;L</li>
+        <li>Transaction history</li>
+        <li>Admin dashboard (roles)</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Layer</th><th>Technology</th></tr>
+        <tr><td>UI</td><td>Thymeleaf + JS</td></tr>
+        <tr><td>Server</td><td>Spring Boot 3.2, Spring Security</td></tr>
+        <tr><td>Database</td><td>MySQL 8</td></tr>
+        <tr><td>External</td><td>Finnhub stock API</td></tr>
+      </table>
+      <p style="font-size:20px">Test setup: separate test DB + fake stock API with fixed prices (AAPL = $150) so results are repeatable.</p>
+    </div>
+  </div>
+  <div class="num">2</div>
+</div>
+
+<!-- 3 -->
+<div class="slide">
+  <h1>Our Approach</h1>
+  <div class="flow">
+    <div>Design tests from <b>expected</b> behaviour</div><span>&rarr;</span>
+    <div><b>Run 1</b><br>original app</div><span>&rarr;</span>
+    <div>Bug reports</div><span>&rarr;</span>
+    <div>Fix<br>(1 commit / bug)</div><span>&rarr;</span>
+    <div><b>Run 2</b><br>regression</div>
+  </div>
+  <ul>
+    <li><b>Playwright for Java</b>: real browser + raw HTTP requests (for bypass) + cookie control + offline mode</li>
+    <li>Spring Boot Test starts the real app &rarr; one command: <code>mvn test -Dbrowser=firefox</code></li>
+    <li>Git tags <code>v1-baseline</code> and <code>v2-fixed</code> &rarr; both runs can be repeated</li>
+  </ul>
+  <div class="num">3</div>
+</div>
+
+<!-- 4 -->
+<div class="slide">
+  <h1>Test Design: Techniques from the Syllabus</h1>
+  <table>
+    <tr><th>Technique</th><th>Applied to</th><th>Tests</th></tr>
+    <tr><td>Graph coverage (state machine)</td><td>Pages as nodes, actions as edges; critical workflow path</td><td>10</td></tr>
+    <tr><td>Input space partitioning (BCC)</td><td>Register form and Buy form, boundaries</td><td>10</td></tr>
+    <tr><td>Logic coverage (CACC)</td><td>Buy button predicate <code>s &and; n &and; q &and; p</code>, access predicate</td><td>6</td></tr>
+    <tr><td><b>Bypass testing</b></td><td>Value / parameter / control-flow level</td><td>7</td></tr>
+    <tr><td>Session data testing</td><td>No / tampered / forged / expired / replayed JWT</td><td>5</td></tr>
+    <tr><td>Network failures</td><td>Price API 500 / down, browser offline</td><td>3</td></tr>
+    <tr><td><b>Total</b></td><td>run on Chromium and Firefox</td><td><b>41</b></td></tr>
+  </table>
+  <div class="num">4</div>
+</div>
+
+<!-- 5 -->
+<div class="slide">
+  <h1>Client-Side Testing: Bypass &amp; Session</h1>
+  <div class="two">
+    <div>
+      <p><b>Bypass testing</b>: skip the browser's checks, send the request directly, then check the <b>database</b>.</p>
+      <ul style="font-size:21px">
+        <li>Value: qty = -5, price = 0, bad email</li>
+        <li>Parameter: missing qty, <b>another user's holding id</b></li>
+        <li>Control flow: POST without login</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Session data</b>: change the <code>jwt</code> cookie.</p>
+      <ul style="font-size:21px">
+        <li>No cookie</li>
+        <li>Tampered signature</li>
+        <li>Wrong secret / expired</li>
+        <li><b>Old token replayed after logout</b></li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:22px; background:#fff4dd; padding:12px; border-left:6px solid #e2b007">
+    Both <b>security bugs</b> were found only by these two techniques, not by normal UI tests.</p>
+  <div class="num">5</div>
+</div>
+
+<!-- 6 -->
+<div class="slide">
+  <h1>Bugs Found (8)</h1>
+  <table style="font-size:19px">
+    <tr><th>ID</th><th>Bug</th><th>Severity</th><th>Found by</th></tr>
+    <tr><td>BUG-02</td><td>A user can sell another user's stock</td><td class="fail">Critical</td><td>Bypass (TC27)</td></tr>
+    <tr><td>BUG-07</td><td>Login token still works after logout</td><td class="fail">High</td><td>Session (TC34)</td></tr>
+    <tr><td>BUG-01</td><td>Admin dashboard does not exist</td><td class="fail">High</td><td>Graph (TC09)</td></tr>
+    <tr><td>BUG-03</td><td>Portfolio with transactions cannot be deleted</td><td class="fail">High</td><td>Graph (TC08)</td></tr>
+    <tr><td>BUG-04</td><td>Errors / logged-out access show a blank 403 page</td><td>Medium</td><td>Graph, ISP, Session</td></tr>
+    <tr><td>BUG-05</td><td>Sell always sells everything, at the buy price</td><td>Medium</td><td>Graph (TC03, TC04)</td></tr>
+    <tr><td>BUG-06</td><td>Unknown stock symbols accepted ($0 price)</td><td>Medium</td><td>ISP (TC19, TC20)</td></tr>
+    <tr><td>BUG-08</td><td>11-char symbol causes a database error</td><td>Low</td><td>ISP (TC18)</td></tr>
+  </table>
+  <div class="num">6</div>
+</div>
+
+<!-- 7 -->
+<div class="slide">
+  <h1>Results: Before and After Fixes</h1>
+  <table style="font-size:22px">
+    <tr><th>Run</th><th>Browser</th><th>Passed</th><th style="width:50%">Pass rate</th></tr>
+    <tr><td>Run 1 (original)</td><td>Chromium</td><td>28 / 41</td><td><div class="bar" style="width:68.3%;background:#c0392b">68.3%</div></td></tr>
+    <tr><td>Run 1 (original)</td><td>Firefox</td><td>28 / 41</td><td><div class="bar" style="width:68.3%;background:#c0392b">68.3%</div></td></tr>
+    <tr><td>Run 2 (fixed)</td><td>Chromium</td><td>41 / 41</td><td><div class="bar" style="width:100%;background:#138a36">100%</div></td></tr>
+    <tr><td>Run 2 (fixed)</td><td>Firefox</td><td>41 / 41</td><td><div class="bar" style="width:100%;background:#138a36">100%</div></td></tr>
+  </table>
+  <ul>
+    <li>Same results in both browsers &rarr; bugs were in the server, not browser-specific</li>
+    <li>Run 2 confirms every fix and that nothing else broke (regression)</li>
+  </ul>
+  <div class="num">7</div>
+</div>
+
+<!-- 8 -->
+<div class="slide">
+  <h1>Example Evidence: BUG-05 (Sell)</h1>
+  <div class="two">
+    <div><img src="img/bug05_before.png"><p style="font-size:20px;text-align:center">Run 1: SELL recorded at buy price <span class="fail">$100</span>, all 10 sold</p></div>
+    <div><img src="img/bug05_after.png"><p style="font-size:20px;text-align:center">Run 2: sold 4 at market price <span class="pass">$150</span>, 6 remain</p></div>
+  </div>
+  <div class="num">8</div>
+</div>
+
+<!-- 9 -->
+<div class="slide">
+  <h1>Conclusion</h1>
+  <ul>
+    <li>41 E2E tests, each designed with a course technique</li>
+    <li>Found <b>8 bugs</b> (2 security) &rarr; all fixed &rarr; 68% to <b>100%</b> pass rate</li>
+    <li>Bypass and session testing found the most serious bugs</li>
+    <li>Repeatable: test DB + fake stock API + git tags</li>
+  </ul>
+  <p><b>Run it:</b> <code>mvn test -Dbrowser=chromium</code> &nbsp;or&nbsp; <code>./run-tests.sh run2</code></p>
+  <p style="font-size:20px">Repo: <code>github.com/Chaitanya020403/stock-portfolio-manager</code></p>
+  <p style="font-size:30px; margin-top:40px"><b>Thank you!</b></p>
+  <div class="num">9</div>
+</div>
+
+</body>
+</html>

@@ -7,7 +7,7 @@
 | Chaitanya Nemade | MT2025032 |
 | Parag Piprewar | MT2025083 |
 
-**Status:** Approved by professor, in progress
+**Status:** Completed
 **Last updated:** 2026-11-30
 
 ---
@@ -83,16 +83,16 @@ This shows that the tests actually find defects and that the fixes are verified.
 
 | Need | Playwright feature |
 |---|---|
-| Cross-browser testing | Chromium, Firefox, WebKit from a single test suite |
+| Cross-browser testing | Chromium and Firefox from a single test suite |
 | Bypass testing (skipping client-side checks) | `request` API sends raw HTTP requests (Postman-like) |
 | Session-data testing | Direct cookie / storage-state manipulation |
 | Network failure simulation | Offline mode, route interception, plus a stub API server |
-| Evidence for bug reports | Screenshots, videos and traces on failure; HTML report |
+| Evidence for bug reports | Full-page screenshot after every test; JUnit XML reports |
 
 ### 3.3 Test environment
 - **Separate test database** `stockportfolio_test` (Spring profile `test`), reset before every run so runs are repeatable.
 - **Stub Finnhub server**: a small local mock returning fixed prices (e.g. AAPL = $150.00), so P&L checks are exact and failures can be triggered on demand. The real Finnhub API gives non-deterministic prices.
-- **Browsers:** Chromium, Firefox, WebKit (Playwright-bundled versions).
+- **Browsers:** Chromium 159 and Firefox 159 (Playwright-bundled versions).
 - **OS:** Ubuntu 24.04; Java 21; Maven; MySQL 8.
 - Tests live in `src/test/java` and run with `mvn test`. The test starts the app itself on port 8082.
 
@@ -141,7 +141,7 @@ Raw HTTP requests that skip the browser's validation:
 - **~3 tests.**
 
 ### 4.7 Non-functional (overview)
-- Cross-browser compatibility: the whole suite runs on Chromium, Firefox and WebKit; results reported per browser.
+- Cross-browser compatibility: the whole suite runs on Chromium and Firefox; results reported per browser.
 
 ### 4.8 Out of scope (with reason)
 - **Mutation testing, symbolic/concolic testing:** suited to unit-level testing, not end-to-end web UI testing.
@@ -161,10 +161,10 @@ Formal test cases are expected to catch these and possibly more.
 | BUG-04 | All errors (validation, not found, DB error, not logged in) show as a bare 403 | Medium |
 | BUG-05 | Sell always removes the whole holding and records the buy price, not the market price | Medium |
 | BUG-06 | Non-existent stock symbols can be bought; price shows as $0 | Low |
-| BUG-07* | JWT cookie may stay valid after logout | To verify |
-| BUG-08* | Symbol longer than 10 chars may crash on DB insert | To verify |
+| BUG-07 | JWT cookie stays valid after logout | High |
+| BUG-08 | Symbol longer than 10 chars crashes on DB insert | Low |
 
-\* Suspected, to be confirmed by tests.
+All 8 were confirmed by the tests in Run 1 and fixed (see the report for details).
 
 ---
 
@@ -176,7 +176,7 @@ Formal test cases are expected to catch these and possibly more.
 | Title | One-line summary |
 | Found by test | TC-xx |
 | Severity | Critical / High / Medium / Low |
-| Browser(s) | Chromium / Firefox / WebKit |
+| Browser(s) | Chromium / Firefox |
 | Steps to reproduce | Numbered steps |
 | Expected result | Per specification |
 | Actual result | Observed behaviour |
@@ -185,32 +185,30 @@ Formal test cases are expected to catch these and possibly more.
 
 ---
 
-## 7. Test Execution Summary (to be filled)
+## 7. Test Execution Summary
 
 | Run | App version | Browser | Total | Passed | Failed | Pass rate |
 |---|---|---|---|---|---|---|
-| Run 1 | v1-baseline | Chromium | | | | |
-| Run 1 | v1-baseline | Firefox | | | | |
-| Run 1 | v1-baseline | WebKit | | | | |
-| Run 2 | v2-fixed | Chromium | | | | |
-| Run 2 | v2-fixed | Firefox | | | | |
-| Run 2 | v2-fixed | WebKit | | | | |
+| Run 1 | v1-baseline | Chromium | 41 | 28 | 13 | 68.3% |
+| Run 1 | v1-baseline | Firefox | 41 | 28 | 13 | 68.3% |
+| Run 2 | v2-fixed | Chromium | 41 | 41 | 0 | 100% |
+| Run 2 | v2-fixed | Firefox | 41 | 41 | 0 | 100% |
 
 ---
 
 ## 8. Deliverables
 
-- [ ] **Report PDF** named `MT2025032_MT2025083.pdf`, containing:
-  - [ ] Application architecture diagram
-  - [ ] Testing problems considered and techniques used (Section 4)
-  - [ ] Tool choice and justification (Section 3.2)
-  - [ ] Browser compatibility details
-  - [ ] List of test cases (ID, technique, description, expected result)
-  - [ ] Bug reports
-  - [ ] Execution summary with pass/fail rates (Run 1 vs Run 2)
-  - [ ] Repository link
-- [ ] **GitHub repository** with application source, setup instructions and test suite
-- [ ] **Presentation slides** (~8 slides, short)
+- [x] **Report PDF**: `docs/report/MT2025032_MT2025083.pdf`, containing:
+  - [x] Application architecture diagram
+  - [x] Testing problems considered and techniques used (Section 4)
+  - [x] Tool choice and justification (Section 3.2)
+  - [x] Browser compatibility details
+  - [x] List of test cases (ID, technique, description, expected result)
+  - [x] Bug reports
+  - [x] Execution summary with pass/fail rates (Run 1 vs Run 2)
+  - [x] Repository link
+- [ ] **GitHub repository**: push to GitHub (local commits are ready)
+- [x] **Presentation slides** (9 slides): `docs/report/MT2025032_MT2025083_slides.pdf`
 
 ---
 
@@ -228,45 +226,45 @@ Formal test cases are expected to catch these and possibly more.
 
 ### Phase 0 — Baseline and setup
 - [x] Get professor's approval of this plan
-- [ ] Commit DevOps/JUnit cleanup; tag `v1-baseline`
+- [x] Commit DevOps/JUnit cleanup; tag `v1-baseline`
 - [ ] Add Parag as a collaborator on the GitHub repo (later)
-- [ ] Add `test` Spring profile + `stockportfolio_test` database + reset script
-- [ ] Build stub Finnhub server (fixed prices, failure modes)
-- [ ] Add Playwright for Java to `pom.xml` (3 browsers, screenshots on every test)
+- [x] Add `test` Spring profile + `stockportfolio_test` database + reset script
+- [x] Build stub Finnhub server (fixed prices, failure modes)
+- [x] Add Playwright for Java to `pom.xml` (screenshots on every test)
 
 ### Phase 1 — Test design
-- [ ] Draw FSM diagram; derive edge / prime-path test paths
-- [ ] Input domain model tables for Register and Buy forms (BCC)
-- [ ] Truth tables for P1 and P2 (CACC)
-- [ ] Bypass matrix (value / parameter / control-flow)
-- [ ] Session and network-failure cases
-- [ ] Final test case list with IDs (TC-01 …)
+- [x] Draw FSM diagram; derive edge / prime-path test paths
+- [x] Input domain model tables for Register and Buy forms (BCC)
+- [x] Truth tables for P1 and P2 (CACC)
+- [x] Bypass matrix (value / parameter / control-flow)
+- [x] Session and network-failure cases
+- [x] Final test case list with IDs (TC-01 …)
 
 ### Phase 2 — Implement tests
-- [ ] Page objects (Login, Register, Portfolios, Holdings, Market, Admin)
-- [ ] FSM / workflow tests
-- [ ] ISP tests
-- [ ] Logic coverage tests
-- [ ] Bypass tests
-- [ ] Session tests
-- [ ] Network failure tests
+- [x] Shared helpers in `BaseTest` (register, login, create portfolio, buy)
+- [x] FSM / workflow tests
+- [x] ISP tests
+- [x] Logic coverage tests
+- [x] Bypass tests
+- [x] Session tests
+- [x] Network failure tests
 
 ### Phase 3 — Run 1 (baseline)
-- [ ] Execute on all 3 browsers; save HTML report
-- [ ] Write bug reports for every failure
+- [x] Execute on Chromium and Firefox; save JUnit reports and screenshots
+- [x] Write bug reports for every failure
 
 ### Phase 4 — Fix bugs
-- [ ] One commit per bug (`fix(BUG-xx): …`)
-- [ ] Tag `v2-fixed`
+- [x] One commit per bug (`fix(BUG-xx): …`)
+- [x] Tag `v2-fixed`
 
 ### Phase 5 — Run 2 (regression)
-- [ ] Execute on all 3 browsers; save HTML report
-- [ ] Fill Section 7 summary; before/after comparison
+- [x] Execute on Chromium and Firefox; save JUnit reports and screenshots
+- [x] Fill Section 7 summary; before/after comparison
 
 ### Phase 6 — Report and presentation
-- [ ] Report PDF
-- [ ] Slides
-- [ ] Final README update (how to run app + tests)
+- [x] Report PDF
+- [x] Slides
+- [x] Final README update (how to run app + tests)
 
 ---
 

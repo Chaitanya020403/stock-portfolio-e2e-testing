@@ -87,10 +87,37 @@ stock-portfolio-manager/
 │   │       ├── static/css/      # Stylesheet
 │   │       ├── application.properties
 │   │       └── logback-spring.xml
-│   └── test/                    # Tests (to be added)
+│   └── test/                    # Playwright E2E tests (e2e/) + test settings
+├── docs/                        # Test plan and project report
+├── test-results/                # Results of test run 1 and run 2
+├── run-tests.sh                 # Runs all tests on Chromium and Firefox
 ├── .env.example                 # Environment variable template
 ├── .gitignore
 └── pom.xml
+
+## 🧪 Running the E2E Tests
+
+The tests use Playwright for Java and JUnit 5. They start the app on port 8082 with a separate
+test database and a fake stock price server, so your normal data is not touched.
+
+**1. Create the test database (once, as MySQL root)**
+```sql
+CREATE DATABASE stockportfolio_test;
+GRANT ALL PRIVILEGES ON stockportfolio_test.* TO 'stockuser'@'localhost';
+```
+
+**2. Install the browsers (once)**
+```bash
+mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.classpathScope=test -Dexec.args="install chromium firefox"
+```
+
+**3. Run the tests**
+```bash
+mvn test -Dbrowser=chromium      # or -Dbrowser=firefox
+./run-tests.sh run2              # both browsers, saves results and prints a summary
+```
+
+Git tags: `v1-baseline` is the original app (13 tests fail, showing the bugs), `v2-fixed` has all bugs fixed (all tests pass).
 
 ## 🔒 Security Notes
 - Passwords encrypted with BCrypt
