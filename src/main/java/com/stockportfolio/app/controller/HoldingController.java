@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.math.BigDecimal;
@@ -65,7 +66,12 @@ public class HoldingController {
     @PostMapping("/add")
     public String addHolding(@PathVariable Long portfolioId,
                              @Valid @ModelAttribute HoldingRequest request,
+                             BindingResult result,
                              RedirectAttributes redirect) {
+        if (result.hasErrors()) {
+            redirect.addAttribute("error", result.getFieldErrors().get(0).getDefaultMessage());
+            return "redirect:/portfolio/" + portfolioId + "/holdings";
+        }
         try {
             holdingService.addHolding(portfolioId, request);
         } catch (IllegalArgumentException e) {
