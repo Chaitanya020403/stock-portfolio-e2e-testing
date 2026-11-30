@@ -7,12 +7,12 @@ import lombok.Data;
 
 @Data
 public class RegisterRequest {
-    @NotBlank @Size(min=3, max=50)
+    @NotBlank @Size(min = 3, max = 50, message = "Username must be 3 to 50 characters")
     private String username;
 
-    @NotBlank @Email
+    @NotBlank(message = "Email is required") @Email(message = "Please enter a valid email")
     private String email;
 
-    @NotBlank @Size(min=6)
+    @NotBlank @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
 }

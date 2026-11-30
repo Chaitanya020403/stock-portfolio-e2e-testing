@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -25,7 +26,11 @@ public class AuthController {
 
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute RegisterRequest request,
-                           Model model) {
+                           BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("error", result.getFieldErrors().get(0).getDefaultMessage());
+            return "auth/register";
+        }
         try {
             authService.register(request);
             return "redirect:/auth/login?registered=true";

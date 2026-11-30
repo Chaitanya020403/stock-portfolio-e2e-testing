@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>📈 StockFolio</h1>
+        <div class="alert alert-error">
+            <span th:if="${status == 403}">You are not allowed to view this page.</span>
+            <span th:if="${status == 404}">Page not found.</span>
+            <span th:if="${status != 403 and status != 404}">Something went wrong. Please try again.</span>
+        </div>
+        <p style="text-align:center"><a th:href="@{/portfolio}">Back to my portfolios</a></p>
+    </div>
+</div>
+</body>
+</html>
