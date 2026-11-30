@@ -16,6 +16,7 @@
 </nav>
 <div class="container">
     <h1 th:text="${portfolio.name}"></h1>
+    <div th:if="${param.error}" class="alert alert-error" th:text="${param.error}"></div>
 
     <div class="stat-grid">
         <div class="stat-card">
@@ -61,7 +62,7 @@
     </div>
 
     <div class="card">
-        <h2>Current Holdings (Demo)</h2>
+        <h2>Current Holdings</h2>
         <table th:if="${!enrichedHoldings.empty}">
             <tr>
                 <th>Symbol</th><th>Name</th><th>Qty</th>
@@ -79,7 +80,10 @@
                     th:text="${item['pnl'] != null} ? '$' + ${item['pnl']} : 'N/A'"></td>
                 <td>
                     <form th:action="@{/portfolio/{pid}/holdings/remove/{hid}
-                          (pid=${portfolio.id},hid=${item['holding'].id})}" method="post">
+                          (pid=${portfolio.id},hid=${item['holding'].id})}" method="post"
+                          style="display:flex;gap:6px">
+                        <input type="number" name="quantity" min="1" style="width:70px;margin:0"
+                               th:max="${item['holding'].quantity}" th:value="${item['holding'].quantity}"/>
                         <button class="btn btn-danger btn-sm"
                                 onclick="return confirm('Sell this holding?')">Sell</button>
                     </form>

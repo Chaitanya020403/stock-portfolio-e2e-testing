@@ -7,7 +7,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -17,6 +20,7 @@ public class HoldingService {
     private final HoldingRepository holdingRepository;
     private final TransactionRepository transactionRepository;
     private final PortfolioService portfolioService;
+    private final MarketService marketService;
 
     public List<Holding> getHoldings(Long portfolioId) {
         portfolioService.getPortfolioById(portfolioId);
@@ -49,7 +53,8 @@ public class HoldingService {
         return holding;
     }
 
-    public void removeHolding(Long portfolioId, Long holdingId) {
+    /** Sells some (or all) shares of a holding at the current market price. */
+    public void removeHolding(Long portfolioId, Long holdingId, Integer quantity) {
         portfolioService.getPortfolioById(portfolioId);
         Holding holding = holdingRepository.findById(holdingId)
                 .orElseThrow(() -> new RuntimeException("Holding not found"));
@@ -59,16 +64,35 @@ public class HoldingService {
             throw new AccessDeniedException("Access denied");
         }
 
+        if (quantity == null) {
+            quantity = holding.getQuantity();   // sell everything
+        }
+        if (quantity < 1 || quantity > holding.getQuantity()) {
+            throw new IllegalArgumentException("You can sell between 1 and " + holding.getQuantity() + " shares");
+        }
+
+        // use the market price; fall back to the buy price if the price service is down
+        BigDecimal price = holding.getBuyPrice();
+        Map<String, Object> quote = marketService.getStockQuote(holding.getStockSymbol());
+        if (quote.containsKey("currentPrice")) {
+            price = new BigDecimal(quote.get("currentPrice").toString()).setScale(2, RoundingMode.HALF_UP);
+        }
+
         Transaction tx = new Transaction();
         tx.setStockSymbol(holding.getStockSymbol());
         tx.setAction(Transaction.ActionType.SELL);
-        tx.setQuantity(holding.getQuantity());
-        tx.setPrice(holding.getBuyPrice());
+        tx.setQuantity(quantity);
+        tx.setPrice(price);
         tx.setPortfolio(holding.getPortfolio());
         transactionRepository.save(tx);
 
-        holdingRepository.delete(holding);
-        log.info("SELL holding {} from portfolio {}", holdingId, portfolioId);
+        if (quantity.equals(holding.getQuantity())) {
+            holdingRepository.delete(holding);
+        } else {
+            holding.setQuantity(holding.getQuantity() - quantity);
+            holdingRepository.save(holding);
+        }
+        log.info("SELL {} x {} at {} from portfolio {}", quantity, holding.getStockSymbol(), price, portfolioId);
     }
 
     public List<Transaction> getTransactions(Long portfolioId) {

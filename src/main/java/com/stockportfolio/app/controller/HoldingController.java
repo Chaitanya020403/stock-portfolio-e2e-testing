@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
@@ -70,8 +71,14 @@ public class HoldingController {
 
     @PostMapping("/remove/{holdingId}")
     public String removeHolding(@PathVariable Long portfolioId,
-                                @PathVariable Long holdingId) {
-        holdingService.removeHolding(portfolioId, holdingId);
+                                @PathVariable Long holdingId,
+                                @RequestParam(required = false) Integer quantity,
+                                RedirectAttributes redirect) {
+        try {
+            holdingService.removeHolding(portfolioId, holdingId, quantity);
+        } catch (IllegalArgumentException e) {
+            redirect.addAttribute("error", e.getMessage());
+        }
         return "redirect:/portfolio/" + portfolioId + "/holdings";
     }
 }
