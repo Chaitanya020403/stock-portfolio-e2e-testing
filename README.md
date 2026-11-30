@@ -35,8 +35,8 @@ A full-stack Stock Portfolio Manager built with Java Spring Boot, integrated wit
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/Chaitanya020403/stock-portfolio-manager.git
-cd stock-portfolio-manager
+git clone https://github.com/Chaitanya020403/stock-portfolio-e2e-testing.git
+cd stock-portfolio-e2e-testing
 ```
 
 **2. Create MySQL database**
